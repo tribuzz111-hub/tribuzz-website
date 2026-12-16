@@ -1,0 +1,14 @@
+# Tribuzz website
+
+Static site (HTML/CSS/JS). Content lives in `content/site.json`; the admin dashboard is Pages CMS (`.pages.yml`).
+
+## Publish on GitHub Pages
+1. Create a GitHub repository and upload everything in this folder (including `.pages.yml`).
+2. Repository Settings → Pages → Deploy from branch → `main` / root.
+3. Custom domain: enter `tribuzz.site`, then in Hostinger DNS add the GitHub Pages A records and a `www` CNAME pointing to `<username>.github.io`.
+
+## Dashboard
+Go to https://app.pagescms.org, sign in with GitHub, open the repository. Edit projects, services, numbers, clients, testimonials, contact details and images. Saving commits to the repo and GitHub Pages republishes in about a minute.
+
+## Contact form messages
+Create a free form at https://formspree.io, copy its endpoint URL, and paste it into Dashboard → Contact settings → Contact form endpoint. Messages arrive by email and in the Formspree inbox.

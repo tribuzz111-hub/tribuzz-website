@@ -1,0 +1,253 @@
+/* =========================================================
+   TRIBUZZ — Website behaviour
+   ========================================================= */
+
+/* Content lives in content/site.json and is edited from the admin
+   dashboard (Pages CMS). Fixed lists below are part of the design. */
+
+const DISCIPLINES = ['Photography', 'Videography', 'Fashion Campaigns', 'Commercial Production', 'Product Photography', 'Reel Production', 'Behind the Scenes'];
+const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social Media', 'Performance Ads', 'Not sure yet'];
+
+/* =========================================================
+   App
+   ========================================================= */
+(async () => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE = matchMedia('(pointer: fine)').matches;
+  const pad = i => String(i + 1).padStart(2, '0');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const url = u => (u = String(u || '').trim(), /^(https?:|mailto:|tel:|\/|assets\/)/i.test(u) ? u : '');
+  const img = (src, alt = '') => url(src) ? `<img src="${esc(url(src))}" alt="${esc(alt)}" loading="lazy">` : '';
+
+  let DATA = {};
+  try { DATA = await (await fetch('content/site.json', { cache: 'no-cache' })).json(); } catch { console.warn('content/site.json could not be loaded'); }
+  const C = DATA.contact || {};
+  const PROJECTS = DATA.projects || [], SERVICES = DATA.services || [], WHY = DATA.why || [];
+  const METRICS = DATA.metrics || [], CLIENT_LOGOS = DATA.clients || [], TESTIMONIALS = DATA.testimonials || [];
+
+  /* ---------- Reveal on scroll ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  const observe = root => $$('.rv', root).forEach(el => io.observe(el));
+
+  /* ---------- Nav ---------- */
+  const nav = $('#nav'), mb = $('#menuBtn');
+  const onNav = () => nav.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onNav, { passive: true }); onNav();
+  const setMenu = o => {
+    nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu';
+    document.body.style.overflow = o ? 'hidden' : '';
+  };
+  mb.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $$('#menuList a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // active link highlight
+  const links = $$('#menuList a[href^="#"]:not(.btn)');
+  const sio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => { const t = $(a.getAttribute('href')); if (t) sio.observe(t); });
+
+  /* ---------- Statement: words light up as you scroll ---------- */
+  const words = $('#words');
+  const split = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(t => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) f.append(t);
+        else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; f.append(s); }
+      });
+      c.replaceWith(f);
+    } else split(c);
+  });
+  split(words);
+  const ws = $$('.w', words);
+  const onWords = () => {
+    const r = words.getBoundingClientRect(), h = innerHeight;
+    const p = Math.min(1, Math.max(0, (h * .85 - r.top) / (r.height + h * .35)));
+    const n = Math.round(p * ws.length);
+    ws.forEach((w, i) => w.classList.toggle('on', RM || i < n));
+  };
+  addEventListener('scroll', onWords, { passive: true }); onWords();
+
+  /* ---------- Work ---------- */
+  const grid = $('#grid');
+  grid.innerHTML = PROJECTS.map(p => `
+    <a class="card rv" href="${esc(url(p.link) || '#work')}"${url(p.link).startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>
+      <div class="ph">${img(p.image, p.name)}${esc(p.label)}<em aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></em></div>
+      <div class="meta"><h3 class="x">${esc(p.name)}</h3><small>${esc(p.category)}</small></div>
+    </a>`).join('') + `
+    <a class="more rv" href="#work"><span class="x">All<br>work →</span><p>Campaigns, content, branding and production from every discipline.</p></a>`;
+
+  const cur = $('#cur');
+  if (FINE && !RM) {
+    addEventListener('pointermove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; }, { passive: true });
+    grid.addEventListener('pointerover', e => cur.classList.toggle('on', !!e.target.closest('.card')));
+    grid.addEventListener('pointerleave', () => cur.classList.remove('on'));
+  }
+
+  /* ---------- Services ---------- */
+  const list = $('#svcList');
+  list.innerHTML = SERVICES.map((s, i) =>
+    `<li><button data-i="${i}" aria-current="${i === 0}"><b>${pad(i)}</b><span class="x">${esc(s.name)}</span></button></li>`).join('');
+  const pick = i => {
+    const { name, description: desc, color, image } = SERVICES[i];
+    const col = /^#[0-9a-f]{3,8}$/i.test(color || '') ? color : '#0069FE';
+    $$('button', list).forEach(b => b.setAttribute('aria-current', b.dataset.i == i));
+    $('#svcName').textContent = name; $('#svcDesc').textContent = desc; $('#svcNum').textContent = pad(i);
+    const ph = $('#svcPh'); ph.style.background = col; ph.style.color = col === '#C5D82D' ? '#2B2C33' : '#E6E8EE';
+    $('#svcTag').textContent = name + ' work preview';
+    $('#svcPh img')?.remove(); if (url(image)) ph.insertAdjacentHTML('afterbegin', img(image, name));
+  };
+  $$('button', list).forEach(b => {
+    b.addEventListener('click', () => pick(+b.dataset.i));
+    if (FINE) b.addEventListener('pointerenter', () => pick(+b.dataset.i));
+  });
+  if (SERVICES.length) pick(0);
+
+  /* ---------- Why choose us ---------- */
+  $('#whyGrid').innerHTML = WHY.map((w, i) =>
+    `<div class="why__item rv" style="transition-delay:${i * .08}s"><i aria-hidden="true"></i><b>${pad(i)}</b><h3 class="x">${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('');
+
+  /* ---------- Metrics ---------- */
+  const met = $('#metrics');
+  const has = m => m.value !== null && m.value !== '' && !isNaN(+m.value);
+  met.innerHTML = METRICS.map((m, i) =>
+    `<div><strong data-i="${i}" class="${has(m) ? '' : 'tbd'}">${has(m) ? '0' + esc(m.suffix) : '—'}</strong><span>${esc(m.label)}</span></div>`).join('');
+  const mio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; mio.unobserve(e.target);
+    const m = METRICS[e.target.dataset.i]; if (!has(m)) return;
+    const t0 = performance.now(), D = RM ? 0 : 1600;
+    const tick = t => {
+      const p = D ? Math.min(1, (t - t0) / D) : 1, v = +m.value * (1 - (1 - p) ** 3);
+      e.target.textContent = v.toFixed(+m.decimals || 0) + (m.suffix || ''); if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }), { threshold: .5 });
+  $$('strong', met).forEach(el => mio.observe(el));
+
+  /* ---------- Before / after ---------- */
+  const cmp = $('#cmp');
+  $('#cmpR').addEventListener('input', e => cmp.style.setProperty('--p', e.target.value + '%'));
+
+  /* ---------- Production disciplines ---------- */
+  $('#disc').innerHTML = DISCIPLINES.map((d, i) => `<span>${esc(d)}</span>${i < DISCIPLINES.length - 1 ? '<i aria-hidden="true">/</i>' : ''}`).join('');
+
+  /* ---------- Client marquee ---------- */
+  const logo = (c, hidden) => `<div${hidden ? ' aria-hidden="true"' : ''}>${url(c.logo) ? `<img src="${esc(url(c.logo))}" alt="${hidden ? '' : esc(c.name)}" style="max-width:70%;max-height:48px;object-fit:contain">` : esc(c.name)}</div>`;
+  $('#mq').innerHTML = CLIENT_LOGOS.map(c => logo(c)).join('') + CLIENT_LOGOS.map(c => logo(c, true)).join('');
+
+  /* ---------- Testimonials slider ---------- */
+  const track = $('#tTrack'), dots = $('#tDots');
+  track.innerHTML = TESTIMONIALS.map((t, i) => `
+    <figure class="tst__item${t.placeholder ? ' ph-q' : ''}" data-i="${i}">
+      <blockquote>${esc(t.quote)}</blockquote>
+      <figcaption class="tst__who"><span aria-hidden="true">${url(t.photo) ? img(t.photo) : esc(String(t.name || '').trim()[0] || '•')}</span><div><b>${esc(t.name)}</b><small>${esc(t.role)}</small></div></figcaption>
+    </figure>`).join('');
+  dots.innerHTML = TESTIMONIALS.map((_, i) => `<button aria-label="Testimonial ${i + 1}" data-i="${i}"></button>`).join('');
+  let ti = 0, timer;
+  const show = i => {
+    ti = (i + TESTIMONIALS.length) % TESTIMONIALS.length;
+    $$('.tst__item', track).forEach(el => el.classList.toggle('on', +el.dataset.i === ti));
+    $$('button', dots).forEach(b => b.setAttribute('aria-current', +b.dataset.i === ti));
+  };
+  const auto = () => { clearInterval(timer); if (!RM) timer = setInterval(() => show(ti + 1), 6500); };
+  $('#tPrev').addEventListener('click', () => { show(ti - 1); auto(); });
+  $('#tNext').addEventListener('click', () => { show(ti + 1); auto(); });
+  $$('button', dots).forEach(b => b.addEventListener('click', () => { show(+b.dataset.i); auto(); }));
+  if (TESTIMONIALS.length) { show(0); auto(); }
+
+  /* ---------- Contact details ---------- */
+  const wa = String(C.whatsapp || '').replace(/\D/g, '');
+  const blank = t => `<span class="blank">${t}</span>`;
+  const socials = [['Instagram', C.instagram], ['TikTok', C.tiktok], ['LinkedIn', C.linkedin], ['Behance', C.behance]];
+  $('#ci').innerHTML = `
+    <div><b>Say hello</b>
+      ${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : blank('Email address to add')}
+      ${C.phone ? `<a href="tel:${esc(String(C.phone).replace(/[^\d+]/g, ''))}">${esc(C.phone)}</a>` : blank('Phone number to add')}
+      <a class="wa" href="${wa ? 'https://wa.me/' + wa : '#contact'}"${wa ? ' target="_blank" rel="noopener"' : ''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></svg>WhatsApp</a></div>
+    <div><b>Follow</b>${socials.map(([n, u]) => `<a href="${esc(url(u) || '#contact')}"${url(u) ? ' target="_blank" rel="noopener"' : ''}>${n}</a>`).join('')}</div>`;
+
+  /* ---------- Contact form ---------- */
+  const form = $('#contactForm'), status = $('#fStatus'), send = $('#fSend');
+  $('#fSvc').insertAdjacentHTML('beforeend', FORM_SERVICES.map(s =>
+    `<label><input type="checkbox" name="services" value="${esc(s)}"><span>${esc(s)}</span></label>`).join(''));
+
+  const rules = {
+    name: v => v.trim().length >= 2 || 'Please enter your name.',
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Please enter a valid email.',
+    phone: v => !v.trim() || /^[+\d][\d\s()-]{6,}$/.test(v.trim()) || 'Please check the phone number.',
+    message: v => v.trim().length >= 10 || 'Tell us a little more (10+ characters).',
+  };
+  const check = el => {
+    const r = rules[el.name]; if (!r) return true;
+    const res = r(el.value), fld = el.closest('.fld');
+    fld.classList.toggle('bad', res !== true); $('small', fld).textContent = res === true ? '' : res;
+    return res === true;
+  };
+  $$('input,textarea', form).forEach(el => el.addEventListener('blur', () => check(el)));
+  $$('input,textarea', form).forEach(el => el.addEventListener('input', () => el.closest('.fld')?.classList.contains('bad') && check(el)));
+
+  const say = (msg, cls) => { status.textContent = msg; status.className = 'form__status ' + (cls || ''); };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const fields = $$('input[name]:not([type=checkbox]):not(.hp),textarea', form);
+    const ok = fields.map(check).every(Boolean);
+    if (!ok) { say('Please fix the highlighted fields.', 'err'); fields.find(f => f.closest('.fld').classList.contains('bad'))?.focus(); return; }
+    if (form._gotcha.value) return; // bot
+
+    const fd = new FormData(form); fd.delete('_gotcha');
+    const data = Object.fromEntries(fd);
+    data.services = fd.getAll('services').join(', ');
+
+    if (C.formEndpoint) {
+      send.disabled = true; say('Sending…');
+      try {
+        const res = await fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        if (!res.ok) throw new Error(res.status);
+        form.reset(); form.classList.add('sent');
+        say('Thanks! Your message is in. We\'ll get back to you within one business day.', 'ok');
+        setTimeout(() => form.classList.remove('sent'), 4000);
+      } catch {
+        say('Something went wrong sending your message. Please try again or reach us on WhatsApp.', 'err');
+      } finally { send.disabled = false; }
+      return;
+    }
+
+    if (C.email) {
+      const body = `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || '-'}\nCompany: ${data.company || '-'}\nServices: ${data.services || '-'}\n\n${data.message}`;
+      location.href = `mailto:${C.email}?subject=${encodeURIComponent('New project enquiry — ' + data.name)}&body=${encodeURIComponent(body)}`;
+      say('Your email app is opening with the message ready to send.', 'ok');
+      return;
+    }
+
+    // Preview mode: nothing configured yet.
+    form.reset();
+    say('Preview: the form works and validated your message. Add a form endpoint in the dashboard (Contact settings) to receive enquiries.', 'ok');
+  });
+
+  /* ---------- Magnetic buttons ---------- */
+  if (FINE && !RM) $$('.mag').forEach(b => {
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`;
+    });
+    b.addEventListener('pointerleave', () => b.style.transform = '');
+  });
+
+  /* ---------- Showreel dialog ---------- */
+  const dlg = $('#reelDlg');
+  $('#playBtn').addEventListener('click', () => dlg.showModal());
+  $('#closeDlg').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  /* ---------- Footer year + init ---------- */
+  $('#yr').textContent = '© ' + new Date().getFullYear() + ' Tribuzz';
+  observe(document);
+})();

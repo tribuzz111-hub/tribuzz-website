@@ -1,0 +1,47 @@
+{
+  "contact": {
+    "email": "",
+    "phone": "",
+    "whatsapp": "",
+    "formEndpoint": "",
+    "instagram": "",
+    "tiktok": "",
+    "linkedin": "",
+    "behance": ""
+  },
+  "projects": [
+    { "name": "Sip Social", "category": "Social Media", "label": "Reel", "image": "", "link": "" },
+    { "name": "Desert Run", "category": "Media Production", "label": "Production film", "image": "", "link": "" }
+  ],
+  "services": [
+    { "name": "Marketing Strategy", "description": "Research, positioning and go-to-market plans that give every creative idea a business reason to exist.", "color": "#0069FE", "image": "" },
+    { "name": "Branding & Visual Identity", "description": "Names, wordmarks, systems and guidelines built to stand out and scale across every touchpoint.", "color": "#C5D82D", "image": "" },
+    { "name": "Creative Direction", "description": "The big idea and the look that carries it, from first concept to final frame.", "color": "#45464F", "image": "" },
+    { "name": "Content Creation", "description": "Platform-native content made for how people actually scroll, watch and share.", "color": "#0069FE", "image": "" },
+    { "name": "Media Production", "description": "Photo, video and commercial shoots, produced from pre-production to final grade.", "color": "#3A3B44", "image": "" },
+    { "name": "Social Media Management", "description": "Calendars, community and reporting that keep a brand present and growing every day.", "color": "#C5D82D", "image": "" },
+    { "name": "Performance Marketing", "description": "Paid media planned, tested and optimised against the numbers that matter to you.", "color": "#0069FE", "image": "" }
+  ],
+  "why": [
+    { "title": "We find the missing piece", "text": "We start by diagnosing what isn't working, so every move fixes a real gap instead of adding noise." },
+    { "title": "Strategy before style", "text": "Every creative idea has a business reason to exist, tied to your audience and your goals." },
+    { "title": "One team, end to end", "text": "Strategy, branding, content and production under one roof, so nothing gets lost between agencies." },
+    { "title": "Results you can measure", "text": "Clear targets, honest reporting and constant optimisation against the numbers that matter." }
+  ],
+  "metrics": [
+    { "label": "Revenue generated for clients", "value": null, "suffix": "M", "decimals": 0 },
+    { "label": "Content views", "value": null, "suffix": "M+", "decimals": 0 },
+    { "label": "Average return on ad spend", "value": null, "suffix": "×", "decimals": 1 },
+    { "label": "Projects delivered", "value": null, "suffix": "", "decimals": 0 },
+    { "label": "Brands supported", "value": null, "suffix": "+", "decimals": 0 }
+  ],
+  "clients": [
+    { "name": "Client logo", "logo": "" }, { "name": "Client logo", "logo": "" }, { "name": "Client logo", "logo": "" }, { "name": "Client logo", "logo": "" },
+    { "name": "Client logo", "logo": "" }, { "name": "Client logo", "logo": "" }, { "name": "Client logo", "logo": "" }, { "name": "Client logo", "logo": "" }
+  ],
+  "testimonials": [
+    { "quote": "Client testimonials appear here once each client has approved their words.", "name": "Client name", "role": "Role, Company", "photo": "", "placeholder": true },
+    { "quote": "A second approved quote goes here, ideally about a result Tribuzz delivered.", "name": "Client name", "role": "Role, Company", "photo": "", "placeholder": true },
+    { "quote": "A third approved quote goes here.", "name": "Client name", "role": "Role, Company", "photo": "", "placeholder": true }
+  ]
+}

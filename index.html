@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tribuzz — We don't follow the buzz. We create it.</title>
+<meta name="claude:search" content="A one-page website for Tribuzz, a marketing and creative agency, in charcoal, electric blue and lime. Visitors scroll an oversized-type hero, about, work, interactive services, why choose us, results, branding and production showcases, team, clients, testimonials and a contact form. Bold editorial agency site with motion.">
+<meta name="description" content="Tribuzz is a marketing and creative agency. We help brands find their missing piece through strategy, branding, content and media production.">
+<meta property="og:title" content="Tribuzz — Marketing & creative agency">
+<meta property="og:description" content="Find the missing piece. Make everything click.">
+<meta name="theme-color" content="#2B2C33">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Reusable logo. Colours come from --logo-word, --logo-z1, --logo-z2 on the parent. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="350 388 1220 214">
+    <g style="fill:var(--logo-word,#fff)"><path d="M415.28 442.54h-61.88v-50.1h180.94v50.1h-61.89v156.18h-57.17z"/><path d="M751.5 393.94h42.13v195.13H751.5z"/><path d="M927.82 547.25c17.4 0 27.43-6.61 27.43-18.39v-.58c0-10.92-8.86-18.1-28.02-18.1h-43.640v37.07zm-8.26-76.15c17.4 0 27.13-5.740 27.13-17.53V453c0-10.91-8.85-17.24-25.95-17.24h-37.15v35.34zm-91.71-80.16h105.86c25.96 0 44.24 6.32 56.33 18.1 8.25 8.05 13.270 18.68 13.27 32.47v.58c0 23.27-13.57 37.07-31.85 44.82 25.07 8.05 41 21.84 41 49.13v.58c0 34.48-28.9 55.45-78.15 55.45H827.85z"/><path d="M1026.92 505.1V390.94h54.04v113c0 29.35 14 43.29 35.4 43.29s35.39-13.36 35.39-41.83V390.94h54.05v112.72c0 65.65-35.4 94.4-89.99 94.4-54.6 0-88.89-29.33-88.890-92.96"/><path d="M545.96 391.980h121.4s70.82 1.13 59.58 83.18c0 0-9 47.21-71.95 47.21l65.2 68.57h-65.2L548.21 478.54l113.53 1.12s46.09-15.74 5.62-43.84l-121.4-1.13z"/></g>
+    <g style="fill:var(--logo-z1,#0069FE)"><path d="M1221.14 391.38h164.34l-35.77 40.25-128.57 2.24z"/><path d="m1379.5 591.18-174.640-1.07 122.49-133.89 51.43-1.11-69.11 81.19s-13.9 11.77 7.82 11.77h29.93s10.13 1.68 5.99-5.22z"/></g>
+    <g style="fill:var(--logo-z2,#C5FB07)"><path d="m1353.41 542.69 82.38-95.87c20.13-16.77-2.23-15.65-2.23-15.65l-58.14-3.36 34.66-36.9 140.87 1.12-171.45 199.15"/><path d="M1448.09 547.68h118.51l-36.9 42.27-125.21 1.2 35.78-43.47z"/></g>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="#top" class="nav__logo" aria-label="Tribuzz home"><svg class="logo" role="img" aria-label="Tribuzz"><use href="#logo"/></svg></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuList">Menu</button>
+    <ul id="menuList">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why us</a></li>
+      <li><a href="#people">People</a></li>
+      <li><a class="btn btn--lime mag" href="#contact">Let's Talk</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="ph reel" aria-label="Showreel preview">Showreel<button class="play" id="playBtn">Play reel</button></div>
+  <div class="wrap">
+    <p class="c kick">Marketing &amp; creative agency</p>
+    <h1 class="x" aria-label="We don't follow the buzz. We create it.">
+      <span class="l" aria-hidden="true"><span>We don't</span></span>
+      <span class="l" aria-hidden="true"><span>follow the buzz.</span></span>
+      <span class="l" aria-hidden="true"><span>We create it.</span></span>
+    </h1>
+    <div class="hero__row">
+      <div class="ctas"><a class="btn btn--white mag" href="#work">Explore Our Work →</a><a class="btn btn--ghost mag" href="#contact">Let's Talk</a></div>
+      <a class="scrl" href="#statement"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></i>Scroll</a>
+    </div>
+  </div>
+  <div class="shard s2" aria-hidden="true"></div><div class="shard s1" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+<!-- ============ STATEMENT ============ -->
+<section class="stmt" id="statement">
+  <div class="wrap">
+    <p class="c eyebrow">More than an agency</p>
+    <div class="x words" id="words">
+      <span>Strategy is our <span class="hl">foundation.</span></span>
+      <span>Creativity is our language.</span>
+      <span>Growth is our objective.</span>
+    </div>
+    <div class="stmt__foot rv">
+      <svg class="logo logo--dark" role="img" aria-label="Tribuzz"><use href="#logo"/></svg>
+      <p>We don't do surface-level marketing. We help brands find their missing piece, then build the strategy and content that makes everything click.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about__head">
+      <p class="c eyebrow">About Tribuzz</p>
+      <h2 class="x rv">We find the<br><span class="lime">missing piece.</span></h2>
+    </div>
+    <div class="about__grid">
+      <div class="about__story rv">
+        <p class="lead">Through strategic content and impactful media coverage, we position brands in front of the right audience at the right time.</p>
+        <p>We analyse what isn't working, fix it, and create strategies that make everything click, so marketing feels natural, effective and impossible to ignore.</p>
+      </div>
+      <article class="vm rv">
+        <span class="vm__n">01</span>
+        <h3 class="c">Vision</h3>
+        <p>Every business is one missing piece away from becoming unstoppable. Our vision is to help brands find that piece, and own their space like they were always meant to.</p>
+      </article>
+      <article class="vm vm--blue rv">
+        <span class="vm__n">02</span>
+        <h3 class="c">Mission</h3>
+        <p>We work closely with brands to uncover what's holding them back, fix what's missing, and turn scattered efforts into clear, powerful strategies that actually move the business forward.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="work" id="work">
+  <div class="wrap whead">
+    <h2 class="x rv">Let the<br>work speak</h2>
+  </div>
+  <div class="wrap wg" id="grid"></div>
+  <p class="wrap note">Sample project names, shown until your case studies are added.</p>
+  <div class="cur" id="cur" aria-hidden="true">Play</div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="svc" id="services">
+  <div class="wrap">
+    <div class="sec-top"><h2 class="x rv">Creativity<br>meets strategy</h2><p>Seven ways we help brands grow. Point at a service, or tap it, to see what it covers.</p></div>
+    <div class="sg">
+      <ul class="sl" id="svcList"></ul>
+      <aside class="prev" aria-live="polite">
+        <div class="ph" id="svcPh"><b id="svcNum">01</b><span id="svcTag">Service preview</span></div>
+        <h3 class="c" id="svcName">Marketing Strategy</h3>
+        <p id="svcDesc"></p>
+        <a href="#work" class="link">See related work →</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-top">
+      <div><p class="c eyebrow">Beyond the expected</p><h2 class="x rv">Make everything<br><span class="hl">click.</span></h2></div>
+      <p>We go beyond traditional marketing, combining strategy, creativity and impactful communication to turn challenges into opportunities and ideas into measurable results.</p>
+    </div>
+    <div class="why__grid" id="whyGrid"></div>
+  </div>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section class="num">
+  <div class="wrap">
+    <div class="sec-top"><h2 class="x rv">Creativity<br>with impact</h2><p>Only verified results go here. Each figure counts up as it scrolls into view. Dashes mark figures waiting for verified numbers.</p></div>
+    <div class="ng" id="metrics"></div>
+  </div>
+</section>
+
+<!-- ============ BRANDING ============ -->
+<section class="brand">
+  <div class="wrap">
+    <div class="sec-top sec-top--base"><h2 class="x rv">Building<br>identities</h2><p class="c eyebrow">Brand exhibition 01</p></div>
+    <div class="ph big rv">Full-screen brand application</div>
+    <div class="bg2">
+      <div class="ba">
+        <div class="cmp" id="cmp">
+          <div class="ph">Before</div>
+          <div class="ph after">After</div>
+          <div class="bar" aria-hidden="true"></div>
+          <input type="range" id="cmpR" min="0" max="100" value="50" aria-label="Compare before and after">
+        </div>
+        <label for="cmpR">Drag across the picture to compare before and after.</label>
+        <div class="type"><span class="x">Aa</span><p>Typography compositions and logo animations for each identity play here.</p></div>
+      </div>
+      <div class="side">
+        <div class="ph rv">Packaging mockup</div>
+        <div class="sw" aria-label="Tribuzz brand colours"><span style="background:#2B2C33;color:#fff">Charcoal</span><span style="background:#0069FE;color:#fff">Blue</span><span style="background:#C5D82D">Lime</span><span style="background:#fff;box-shadow:inset 0 0 0 1px #D9DBE0">White</span></div>
+        <a href="#work" class="link">Open brand guidelines preview →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTION ============ -->
+<section class="prod">
+  <div class="wrap">
+    <p class="c eyebrow">Behind the creativity</p>
+    <div class="cine rv"><div class="ph">Production film</div><h2 class="x">Lights.<br>Camera.<br>Buzz.</h2></div>
+    <div class="disc" id="disc"></div>
+    <div class="gal">
+      <div class="ph rv" style="aspect-ratio:3/4">Fashion campaign</div>
+      <div class="ph rv" style="aspect-ratio:16/11;flex-grow:2;background:#45464F">Commercial set, behind the scenes</div>
+      <div class="ph rv" style="aspect-ratio:9/16;background:var(--bl);color:#DCE8FF">Reel</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PEOPLE ============ -->
+<section class="ppl" id="people">
+  <div class="wrap">
+    <div class="txt">
+      <h2 class="x rv">The people<br>behind<br>the buzz</h2>
+      <p>Strategists, creatives and producers who work closely with every brand to uncover what's holding it back and fix what's missing.</p>
+      <a href="#contact" class="link">Work with us →</a>
+    </div>
+    <div class="col">
+      <div class="ph" style="left:0;top:6%;width:52%;aspect-ratio:4/5;transform:rotate(-3deg)">Candid team photo</div>
+      <div class="ph" style="right:0;top:0;width:42%;aspect-ratio:1;transform:rotate(2.5deg);background:var(--bl);color:#DCE8FF">Office life</div>
+      <div class="ph" style="right:8%;bottom:0;width:46%;aspect-ratio:4/3;transform:rotate(-1.5deg);background:var(--ch);color:var(--mut)">Creative portrait</div>
+      <span class="c tag">Hi, we're Tribuzz</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLIENTS + TESTIMONIALS ============ -->
+<section class="cli" id="clients" aria-label="Trusted by brands">
+  <div class="wrap"><p class="c eyebrow">Trusted by brands</p></div>
+  <div class="mq" id="mq"></div>
+  <div class="wrap tst">
+    <div class="tst__head">
+      <p class="c eyebrow">What clients say</p>
+      <div class="tst__ctrl"><button class="arrow" id="tPrev" aria-label="Previous testimonial">←</button><button class="arrow" id="tNext" aria-label="Next testimonial">→</button></div>
+    </div>
+    <div class="tst__track" id="tTrack" aria-live="polite"></div>
+    <div class="tst__dots" id="tDots"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CONTACT + FOOTER ============ -->
+<footer class="end" id="contact">
+  <div class="shard s3 rv" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="x rv">Let's make<br>some buzz.</h2>
+    <p class="c tl">Find the missing piece. Make everything click.</p>
+
+    <div class="end__grid">
+      <form class="form" id="contactForm" novalidate>
+        <div class="f2">
+          <div class="fld"><label for="fName">Your name *</label><input id="fName" name="name" autocomplete="name" required><small></small></div>
+          <div class="fld"><label for="fEmail">Email *</label><input id="fEmail" name="email" type="email" autocomplete="email" required><small></small></div>
+        </div>
+        <div class="f2">
+          <div class="fld"><label for="fPhone">Phone / WhatsApp</label><input id="fPhone" name="phone" type="tel" autocomplete="tel"><small></small></div>
+          <div class="fld"><label for="fCo">Company / brand</label><input id="fCo" name="company" autocomplete="organization"><small></small></div>
+        </div>
+        <fieldset class="fld chips" id="fSvc"><legend>What do you need?</legend></fieldset>
+        <div class="fld"><label for="fMsg">Tell us about the project *</label><textarea id="fMsg" name="message" rows="4" required minlength="10"></textarea><small></small></div>
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form__foot">
+          <button class="btn btn--dark mag" type="submit" id="fSend">Start a Project →</button>
+          <p class="form__status" id="fStatus" role="status"></p>
+        </div>
+      </form>
+
+      <div class="ci" id="ci"></div>
+    </div>
+
+    <div class="base">
+      <svg class="logo logo--foot" role="img" aria-label="Tribuzz"><use href="#logo"/></svg>
+      <span id="yr">© 2026 Tribuzz</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="reelDlg" aria-label="Agency showreel"><button id="closeDlg">Close</button><div class="ph">The agency showreel video plays here.</div></dialog>
+
+<script src="js/main.js"></script>
+</body>
+</html>

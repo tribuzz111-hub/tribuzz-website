@@ -22,7 +22,7 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   const img = (src, alt = '') => url(src) ? `<img src="${esc(url(src))}" alt="${esc(alt)}" loading="lazy">` : '';
 
   let DATA = {};
-  try { DATA = await (await fetch('content/site.json', { cache: 'no-cache' })).json(); } catch { console.warn('content/site.json could not be loaded'); }
+  try { DATA = await (window.__site || fetch('content/site.json')).then(r => r.json()); } catch { console.warn('content/site.json could not be loaded'); }
   const C = DATA.contact || {};
   const PROJECTS = DATA.projects || [], SERVICES = DATA.services || [], WHY = DATA.why || [];
   const METRICS = DATA.metrics || [], CLIENT_LOGOS = DATA.clients || [], TESTIMONIALS = DATA.testimonials || [];
@@ -36,7 +36,7 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   /* ---------- Nav ---------- */
   const nav = $('#nav'), mb = $('#menuBtn');
   const onNav = () => nav.classList.toggle('solid', scrollY > 40);
-  addEventListener('scroll', onNav, { passive: true }); onNav();
+  onNav();
   const setMenu = o => {
     nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu';
     document.body.style.overflow = o ? 'hidden' : '';
@@ -73,7 +73,13 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
     const n = Math.round(p * ws.length);
     ws.forEach((w, i) => w.classList.toggle('on', RM || i < n));
   };
-  addEventListener('scroll', onWords, { passive: true }); onWords();
+  onWords();
+  // one rAF-throttled scroll handler for everything scroll-driven
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => { onNav(); onWords(); ticking = false; });
+  }, { passive: true });
 
   /* ---------- Video helpers ---------- */
   // Accepts YouTube (watch, youtu.be, shorts, embed) and Vimeo links.
@@ -103,7 +109,7 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
     const vid = isVideoFile(p.video), emb = embed(p.videoUrl), hasVid = !!(vid || emb);
     const cover = url(p.image) || emb?.thumb || '';
     const media = vid
-      ? `<video src="${esc(vid)}" muted loop playsinline preload="metadata"${cover ? ` poster="${esc(cover)}"` : ''}></video>`
+      ? `<video data-src="${esc(vid)}" muted loop playsinline preload="none"${cover ? ` poster="${esc(cover)}"` : ''}></video>`
       : (cover ? `<img src="${esc(cover)}" alt="${esc(p.name)}" loading="lazy">` : '');
     return `
     <a class="card rv" data-i="${i}"${hasVid ? ' data-video' : ''} href="${esc(url(p.link) || '#work')}"${!hasVid && url(p.link).startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>
@@ -111,6 +117,13 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
       <div class="meta"><h3 class="x">${esc(p.name)}</h3><small>${esc(p.category)}</small></div>
     </a>`; }).join('') + `
     <a class="more rv" href="#work"><span class="x">All<br>work →</span><p>Campaigns, content, branding and production from every discipline.</p></a>`;
+
+  // card videos load only when they get close to the screen
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; vio.unobserve(e.target);
+    e.target.preload = 'metadata'; e.target.src = e.target.dataset.src;
+  }), { rootMargin: '400px 0px' });
+  $$('video[data-src]', grid).forEach(v => vio.observe(v));
 
   // video cards: open player on click, preview loop on hover (desktop) or when visible (touch)
   $$('.card[data-video]', grid).forEach(card => {
@@ -123,7 +136,11 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
 
   const cur = $('#cur');
   if (FINE && !RM) {
-    addEventListener('pointermove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; }, { passive: true });
+    let cx = 0, cy = 0, cq = false;
+    addEventListener('pointermove', e => {
+      cx = e.clientX; cy = e.clientY; if (cq) return; cq = true;
+      requestAnimationFrame(() => { cur.style.setProperty('--x', cx + 'px'); cur.style.setProperty('--y', cy + 'px'); cq = false; });
+    }, { passive: true });
     grid.addEventListener('pointerover', e => cur.classList.toggle('on', !!e.target.closest('.card')));
     grid.addEventListener('pointerleave', () => cur.classList.remove('on'));
   }
@@ -286,6 +303,10 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   $('#playBtn').addEventListener('click', () => openVideo(SR.video, SR.videoUrl, 'Tribuzz showreel'));
   $('#closeDlg').addEventListener('click', closeVideo);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  /* ---------- Pause looping animations while off screen ---------- */
+  const pio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
+  ['#mq', '#reel'].forEach(s => $(s) && pio.observe($(s)));
 
   /* ---------- Footer year + init ---------- */
   $('#yr').textContent = '© ' + new Date().getFullYear() + ' Tribuzz';

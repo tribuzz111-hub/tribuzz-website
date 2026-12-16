@@ -75,14 +75,51 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   };
   addEventListener('scroll', onWords, { passive: true }); onWords();
 
+  /* ---------- Video helpers ---------- */
+  // Accepts YouTube (watch, youtu.be, shorts, embed) and Vimeo links.
+  const embed = link => {
+    const u = String(link || '').trim();
+    let m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
+    if (m) return { src: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1`, thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` };
+    m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (m) return { src: `https://player.vimeo.com/video/${m[1]}?autoplay=1`, thumb: '' };
+    return null;
+  };
+  const isVideoFile = v => /\.(mp4|webm|m4v|mov)(\?|$)/i.test(String(v || '')) && url(v);
+  const dlg = $('#reelDlg'), player = $('#player');
+  const openVideo = (file, link, title) => {
+    const e = embed(link);
+    if (isVideoFile(file)) player.innerHTML = `<video src="${esc(url(file))}" controls autoplay playsinline></video>`;
+    else if (e) player.innerHTML = `<iframe src="${esc(e.src)}" title="${esc(title || 'Video')}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
+    else player.textContent = 'The video plays here once it is added in the dashboard.';
+    dlg.showModal();
+  };
+  const closeVideo = () => { dlg.close(); };
+  dlg.addEventListener('close', () => { player.innerHTML = ''; });
+
   /* ---------- Work ---------- */
   const grid = $('#grid');
-  grid.innerHTML = PROJECTS.map(p => `
-    <a class="card rv" href="${esc(url(p.link) || '#work')}"${url(p.link).startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>
-      <div class="ph">${img(p.image, p.name)}${esc(p.label)}<em aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></em></div>
+  grid.innerHTML = PROJECTS.map((p, i) => {
+    const vid = isVideoFile(p.video), emb = embed(p.videoUrl), hasVid = !!(vid || emb);
+    const cover = url(p.image) || emb?.thumb || '';
+    const media = vid
+      ? `<video src="${esc(vid)}" muted loop playsinline preload="metadata"${cover ? ` poster="${esc(cover)}"` : ''}></video>`
+      : (cover ? `<img src="${esc(cover)}" alt="${esc(p.name)}" loading="lazy">` : '');
+    return `
+    <a class="card rv" data-i="${i}"${hasVid ? ' data-video' : ''} href="${esc(url(p.link) || '#work')}"${!hasVid && url(p.link).startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>
+      <div class="ph">${media}${esc(p.label)}<em aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></em></div>
       <div class="meta"><h3 class="x">${esc(p.name)}</h3><small>${esc(p.category)}</small></div>
-    </a>`).join('') + `
+    </a>`; }).join('') + `
     <a class="more rv" href="#work"><span class="x">All<br>work →</span><p>Campaigns, content, branding and production from every discipline.</p></a>`;
+
+  // video cards: open player on click, preview loop on hover (desktop) or when visible (touch)
+  $$('.card[data-video]', grid).forEach(card => {
+    const p = PROJECTS[card.dataset.i], v = $('video', card);
+    card.addEventListener('click', e => { e.preventDefault(); openVideo(p.video, p.videoUrl, p.name); });
+    if (!v || RM) return;
+    if (FINE) { card.addEventListener('pointerenter', () => v.play().catch(() => {})); card.addEventListener('pointerleave', () => v.pause()); }
+    else new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .6 }).observe(v);
+  });
 
   const cur = $('#cur');
   if (FINE && !RM) {
@@ -241,10 +278,13 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
     b.addEventListener('pointerleave', () => b.style.transform = '');
   });
 
-  /* ---------- Showreel dialog ---------- */
-  const dlg = $('#reelDlg');
-  $('#playBtn').addEventListener('click', () => dlg.showModal());
-  $('#closeDlg').addEventListener('click', () => dlg.close());
+  /* ---------- Showreel ---------- */
+  const SR = DATA.showreel || {}, srVid = isVideoFile(SR.video), srEmb = embed(SR.videoUrl);
+  const srCover = url(SR.poster) || srEmb?.thumb || '';
+  if (srVid) $('#reel').insertAdjacentHTML('afterbegin', `<video src="${esc(srVid)}" muted loop playsinline ${RM ? '' : 'autoplay'} preload="metadata"${srCover ? ` poster="${esc(srCover)}"` : ''}></video>`);
+  else if (srCover) $('#reel').insertAdjacentHTML('afterbegin', img(srCover, 'Showreel'));
+  $('#playBtn').addEventListener('click', () => openVideo(SR.video, SR.videoUrl, 'Tribuzz showreel'));
+  $('#closeDlg').addEventListener('click', closeVideo);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
   /* ---------- Footer year + init ---------- */

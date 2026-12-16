@@ -24,6 +24,18 @@ content:
           - { name: linkedin, label: LinkedIn link, type: string }
           - { name: behance, label: Behance link, type: string }
 
+      - name: showreel
+        label: Showreel (hero video)
+        type: object
+        fields:
+          - name: video
+            label: Video file (MP4, under 20 MB works best)
+            type: file
+            options:
+              extensions: [mp4, webm, m4v]
+              maxsize: 25MB
+          - { name: poster, label: Thumbnail image, type: image }
+
       - name: projects
         label: Projects (Work section)
         type: object
@@ -32,8 +44,14 @@ content:
           - { name: name, label: Project name, type: string, required: true }
           - { name: category, label: Category, type: string }
           - { name: label, label: Short label on the picture, type: string }
-          - { name: image, label: Cover image, type: image }
-          - { name: link, label: Link (case study, video or Behance), type: string }
+          - { name: image, label: Cover image (also the video thumbnail), type: image }
+          - name: video
+            label: Video file (MP4, under 20 MB works best)
+            type: file
+            options:
+              extensions: [mp4, webm, m4v]
+              maxsize: 25MB
+          - { name: link, label: Link for projects without a video (Behance, case study), type: string }
 
       - name: services
         label: Services

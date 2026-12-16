@@ -348,7 +348,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 /* ---------- Dialog ---------- */
 dialog{border:0;padding:0;background:var(--ch);color:var(--wh);width:min(1100px,94vw)}
 dialog::backdrop{background:rgba(20,21,25,.85)}
-dialog .ph{aspect-ratio:16/9;justify-content:center;align-items:center;font-size:18px}
+dialog .player{position:relative;aspect-ratio:16/9;max-height:86vh;margin-inline:auto;background:#000;display:grid;place-items:center;color:var(--mut);font-size:18px}
+dialog .player video,dialog .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:contain}
+.card .ph video{transition:opacity .4s}
 dialog button{position:absolute;top:12px;right:12px;z-index:3;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--li);color:var(--ch);font:700 14px Roboto,sans-serif;cursor:pointer}
 
 /* ---------- Reduced motion ---------- */

@@ -300,7 +300,6 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   const srCover = url(SR.poster) || srEmb?.thumb || '';
   if (srVid) $('#reel').insertAdjacentHTML('afterbegin', `<video src="${esc(srVid)}" muted loop playsinline ${RM ? '' : 'autoplay'} preload="metadata"${srCover ? ` poster="${esc(srCover)}"` : ''}></video>`);
   else if (srCover) $('#reel').insertAdjacentHTML('afterbegin', img(srCover, 'Showreel'));
-  $('#playBtn').addEventListener('click', () => openVideo(SR.video, SR.videoUrl, 'Tribuzz showreel'));
   $('#closeDlg').addEventListener('click', closeVideo);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 

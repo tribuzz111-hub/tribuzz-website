@@ -295,20 +295,12 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
     b.addEventListener('pointerleave', () => b.style.transform = '');
   });
 
-  /* ---------- Showreel ---------- */
-  const SR = DATA.showreel || {}, srVid = isVideoFile(SR.video), srEmb = embed(SR.videoUrl);
-  const srCover = url(SR.poster) || srEmb?.thumb || '';
-  if (srVid) $('#reel').insertAdjacentHTML('afterbegin', `<video src="${esc(srVid)}" muted loop playsinline ${RM ? '' : 'autoplay'} preload="metadata"${srCover ? ` poster="${esc(srCover)}"` : ''}></video>`);
-  else if (srCover) $('#reel').insertAdjacentHTML('afterbegin', img(srCover, 'Showreel'));
   $('#closeDlg').addEventListener('click', closeVideo);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
   /* ---------- Pause looping animations while off screen ---------- */
   const pio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
   pio.observe($('#mq'));
-  // hero video: pause when scrolled away to save battery
-  const hv = $('#reel video');
-  if (hv && !RM) new IntersectionObserver(([e]) => e.isIntersecting ? hv.play().catch(() => {}) : hv.pause()).observe($('#reel'));
 
   /* ---------- Footer year + init ---------- */
   $('#yr').textContent = '© ' + new Date().getFullYear() + ' Tribuzz';

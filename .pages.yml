@@ -24,18 +24,6 @@ content:
           - { name: linkedin, label: LinkedIn link, type: string }
           - { name: behance, label: Behance link, type: string }
 
-      - name: showreel
-        label: Showreel (full-screen hero video, 16:9, 1920x1080, keep key visuals on the right half)
-        type: object
-        fields:
-          - name: video
-            label: Video file (MP4, under 20 MB works best)
-            type: file
-            options:
-              extensions: [mp4, webm, m4v]
-              maxsize: 25MB
-          - { name: poster, label: Thumbnail image, type: image }
-
       - name: projects
         label: Projects (Work section)
         type: object

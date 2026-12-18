@@ -25,7 +25,7 @@ content:
           - { name: behance, label: Behance link, type: string }
 
       - name: showreel
-        label: Showreel (hero video)
+        label: Showreel (full-screen hero video, 16:9, 1920x1080, keep key visuals on the right half)
         type: object
         fields:
           - name: video

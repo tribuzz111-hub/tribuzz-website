@@ -306,7 +306,10 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
 
   /* ---------- Pause looping animations while off screen ---------- */
   const pio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
-  ['#mq', '#reel'].forEach(s => $(s) && pio.observe($(s)));
+  pio.observe($('#mq'));
+  // hero video: pause when scrolled away to save battery
+  const hv = $('#reel video');
+  if (hv && !RM) new IntersectionObserver(([e]) => e.isIntersecting ? hv.play().catch(() => {}) : hv.pause()).observe($('#reel'));
 
   /* ---------- Footer year + init ---------- */
   $('#yr').textContent = '© ' + new Date().getFullYear() + ' Tribuzz';

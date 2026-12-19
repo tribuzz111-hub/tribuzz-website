@@ -53,9 +53,244 @@
     "content": {
       "title": "Content Creation",
       "intro": "Platform-native reels, carousels and posts made for how people actually scroll.",
-      "cover": "",
-      "coverVideo": "",
-      "items": []
+      "cover": "assets/uploads/work/content/cover.jpg",
+      "coverVideo": "assets/uploads/work/content/cover.mp4",
+      "items": [
+        {
+          "title": "Press Conference",
+          "client": "Schneider Electric",
+          "type": "reel",
+          "video": "assets/uploads/work/content/schneider-press-conference.mp4",
+          "images": [
+            "assets/uploads/work/content/schneider-press-conference.jpg"
+          ]
+        },
+        {
+          "title": "Dining Table Reel",
+          "client": "Salem Stone",
+          "type": "reel",
+          "video": "assets/uploads/work/content/salem-stone-dining-table.mp4",
+          "images": [
+            "assets/uploads/work/content/salem-stone-dining-table.jpg"
+          ]
+        },
+        {
+          "title": "Tea Box Unboxing",
+          "client": "Lipton",
+          "type": "reel",
+          "video": "assets/uploads/work/content/lipton-tea-box.mp4",
+          "images": [
+            "assets/uploads/work/content/lipton-tea-box.jpg"
+          ]
+        },
+        {
+          "title": "Showroom Tour",
+          "client": "Quixotic Auto",
+          "type": "reel",
+          "video": "assets/uploads/work/content/quixotic-auto-showroom.mp4",
+          "images": [
+            "assets/uploads/work/content/quixotic-auto-showroom.jpg"
+          ]
+        },
+        {
+          "title": "Beginner Roadmap",
+          "client": "Muscle Map",
+          "type": "reel",
+          "video": "assets/uploads/work/content/muscle-map-roadmap.mp4",
+          "images": [
+            "assets/uploads/work/content/muscle-map-roadmap.jpg"
+          ]
+        },
+        {
+          "title": "Supercar Drift Day",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/supercar-drift-day.mp4",
+          "images": [
+            "assets/uploads/work/content/supercar-drift-day.jpg"
+          ]
+        },
+        {
+          "title": "Najma Walk",
+          "client": "Najma Walk",
+          "type": "reel",
+          "video": "assets/uploads/work/content/najma-walk.mp4",
+          "images": [
+            "assets/uploads/work/content/najma-walk.jpg"
+          ]
+        },
+        {
+          "title": "Electric SUV Feature",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/electric-suv-feature.mp4",
+          "images": [
+            "assets/uploads/work/content/electric-suv-feature.jpg"
+          ]
+        },
+        {
+          "title": "Coach Interview",
+          "client": "Oceanix Community",
+          "type": "reel",
+          "video": "assets/uploads/work/content/oceanix-coach-interview.mp4",
+          "images": [
+            "assets/uploads/work/content/oceanix-coach-interview.jpg"
+          ]
+        },
+        {
+          "title": "Brand Teaser",
+          "client": "ilo",
+          "type": "reel",
+          "video": "assets/uploads/work/content/ilo-brand-teaser.mp4",
+          "images": [
+            "assets/uploads/work/content/ilo-brand-teaser.jpg"
+          ]
+        },
+        {
+          "title": "Rooftop Night",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/rooftop-night-event.mp4",
+          "images": [
+            "assets/uploads/work/content/rooftop-night-event.jpg"
+          ]
+        },
+        {
+          "title": "Football Skills",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/football-skills.mp4",
+          "images": [
+            "assets/uploads/work/content/football-skills.jpg"
+          ]
+        },
+        {
+          "title": "Football at the Pyramids",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/pyramids-football-event.mp4",
+          "images": [
+            "assets/uploads/work/content/pyramids-football-event.jpg"
+          ]
+        },
+        {
+          "title": "Sneaker Store",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/sneaker-store.mp4",
+          "images": [
+            "assets/uploads/work/content/sneaker-store.jpg"
+          ]
+        },
+        {
+          "title": "Residence Tour",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/luxury-residence-tour.mp4",
+          "images": [
+            "assets/uploads/work/content/luxury-residence-tour.jpg"
+          ]
+        },
+        {
+          "title": "Project Presentation",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/real-estate-presentation.mp4",
+          "images": [
+            "assets/uploads/work/content/real-estate-presentation.jpg"
+          ]
+        },
+        {
+          "title": "Store Offer",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/supplements-store-offer.mp4",
+          "images": [
+            "assets/uploads/work/content/supplements-store-offer.jpg"
+          ]
+        },
+        {
+          "title": "Outdoor Event",
+          "client": "Schneider Electric",
+          "type": "reel",
+          "video": "assets/uploads/work/content/schneider-outdoor-event.mp4",
+          "images": [
+            "assets/uploads/work/content/schneider-outdoor-event.jpg"
+          ]
+        },
+        {
+          "title": "Gym Coaching",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/gym-coaching.mp4",
+          "images": [
+            "assets/uploads/work/content/gym-coaching.jpg"
+          ]
+        },
+        {
+          "title": "Gym Day",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/gym-day.mp4",
+          "images": [
+            "assets/uploads/work/content/gym-day.jpg"
+          ]
+        },
+        {
+          "title": "Live Concert",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/live-concert.mp4",
+          "images": [
+            "assets/uploads/work/content/live-concert.jpg"
+          ]
+        },
+        {
+          "title": "DJ Night",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/dj-night.mp4",
+          "images": [
+            "assets/uploads/work/content/dj-night.jpg"
+          ]
+        },
+        {
+          "title": "Studio Shoot",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/hoodie-studio-shoot.mp4",
+          "images": [
+            "assets/uploads/work/content/hoodie-studio-shoot.jpg"
+          ]
+        },
+        {
+          "title": "Swim Club Feature",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/swim-club-feature.mp4",
+          "images": [
+            "assets/uploads/work/content/swim-club-feature.jpg"
+          ]
+        },
+        {
+          "title": "Property Investment",
+          "client": "",
+          "type": "reel",
+          "video": "assets/uploads/work/content/property-investment.mp4",
+          "images": [
+            "assets/uploads/work/content/property-investment.jpg"
+          ]
+        },
+        {
+          "title": "Kids Q&A",
+          "client": "Oceanix Community",
+          "type": "reel",
+          "video": "assets/uploads/work/content/oceanix-kids-qa.mp4",
+          "images": [
+            "assets/uploads/work/content/oceanix-kids-qa.jpg"
+          ]
+        }
+      ]
     }
   },
   "services": [

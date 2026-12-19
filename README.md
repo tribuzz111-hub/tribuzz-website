@@ -12,3 +12,6 @@ Go to https://app.pagescms.org, sign in with GitHub, open the repository. Edit p
 
 ## Contact form messages
 Create a free form at https://formspree.io, copy its endpoint URL, and paste it into Dashboard → Contact settings → Contact form endpoint. Messages arrive by email and in the Formspree inbox.
+
+## Caching
+`index.html` loads CSS and JS with a `?v=` version. After changing `css/` or `js/`, bump that value so visitors get the new files straight away. Dashboard edits to `content/site.json` need no bump: the page always revalidates it.

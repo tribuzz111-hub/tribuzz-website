@@ -21,7 +21,7 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   const img = (src, alt = '') => url(src) ? `<img src="${esc(url(src))}" alt="${esc(alt)}" loading="lazy">` : '';
 
   let DATA = {};
-  try { DATA = await (window.__site || fetch('content/site.json')).then(r => r.json()); } catch { console.warn('content/site.json could not be loaded'); }
+  try { DATA = await (window.__site || fetch('content/site.json', { cache: 'no-cache' })).then(r => r.json()); } catch { console.warn('content/site.json could not be loaded'); }
   const C = DATA.contact || {};
   const PROJECTS = DATA.projects || [], SERVICES = DATA.services || [], WHY = DATA.why || [];
   const METRICS = DATA.metrics || [], CLIENT_LOGOS = DATA.clients || [];

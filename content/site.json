@@ -9,8 +9,8 @@
     "media": {
       "title": "Media Production",
       "intro": "Commercials, brand films and campaign shoots, produced from pre-production to final grade.",
-      "cover": "assets/uploads/work/media/cover.jpg",
-      "coverVideo": "assets/uploads/work/media/cover.mp4",
+      "cover": "assets/uploads/work/media/cover.jpg?v=2",
+      "coverVideo": "assets/uploads/work/media/cover.mp4?v=2",
       "items": [
         {
           "title": "Energy Efficiency Campaign",

@@ -9,9 +9,40 @@
     "media": {
       "title": "Media Production",
       "intro": "Commercials, brand films and campaign shoots, produced from pre-production to final grade.",
-      "cover": "",
-      "coverVideo": "",
-      "items": []
+      "cover": "assets/uploads/work/media/cover.jpg",
+      "coverVideo": "assets/uploads/work/media/cover.mp4",
+      "items": [
+        {
+          "title": "Energy Efficiency Campaign",
+          "client": "Schneider Electric",
+          "video": "assets/uploads/work/media/schneider-electric-energy-efficiency.mp4",
+          "poster": "assets/uploads/work/media/schneider-electric-energy-efficiency.jpg"
+        },
+        {
+          "title": "Passap Event",
+          "client": "Passap",
+          "video": "assets/uploads/work/media/passap-event.mp4",
+          "poster": "assets/uploads/work/media/passap-event.jpg"
+        },
+        {
+          "title": "Conference Coverage",
+          "client": "",
+          "video": "assets/uploads/work/media/conference-coverage.mp4",
+          "poster": "assets/uploads/work/media/conference-coverage.jpg"
+        },
+        {
+          "title": "Drone Cuts",
+          "client": "",
+          "video": "assets/uploads/work/media/drone-cuts.mp4",
+          "poster": "assets/uploads/work/media/drone-cuts.jpg"
+        },
+        {
+          "title": "Model Casting",
+          "client": "",
+          "video": "assets/uploads/work/media/model-casting.mp4",
+          "poster": "assets/uploads/work/media/model-casting.jpg"
+        }
+      ]
     },
     "photo": {
       "title": "Photography",

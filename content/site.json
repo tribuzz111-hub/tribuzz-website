@@ -5,18 +5,28 @@
     "tiktok": "https://www.tiktok.com/@tribuzz_?_r=1&_t=ZS-9CHDnVnZXBF",
     "formEndpoint": "https://formspree.io/f/maejdzkr"
   },
-  "projects": [
-    {
-      "name": "Desert Run",
-      "category": "Social Media",
-      "label": "Reel"
+  "work": {
+    "media": {
+      "title": "Media Production",
+      "intro": "Commercials, brand films and campaign shoots, produced from pre-production to final grade.",
+      "cover": "",
+      "coverVideo": "",
+      "items": []
     },
-    {
-      "name": "Desert Run",
-      "category": "Media Production",
-      "label": "Production film"
+    "photo": {
+      "title": "Photography",
+      "intro": "Product, fashion and campaign photography that tells the story in a single frame.",
+      "cover": "",
+      "items": []
+    },
+    "content": {
+      "title": "Content Creation",
+      "intro": "Platform-native reels, carousels and posts made for how people actually scroll.",
+      "cover": "",
+      "coverVideo": "",
+      "items": []
     }
-  ],
+  },
   "services": [
     {
       "name": "Marketing Strategy",

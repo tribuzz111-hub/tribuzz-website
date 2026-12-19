@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Tribuzz</title>
+<meta name="claude:search" content="The Tribuzz portfolio page. Visitors switch between Media Production, Photography and Content Creation, filter content by reels, carousels and static posts, and open videos and photos full screen. Dark editorial gallery in charcoal, electric blue and lime.">
+<meta name="description" content="Tribuzz work: media production, photography and content creation — reels, carousels and posts.">
+<meta name="theme-color" content="#2B2C33">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261219c">
+<link rel="stylesheet" href="css/work.css?v=20261219c">
+<script>window.__site = fetch('content/site.json', { cache: 'no-cache' });</script>
+<script src="js/work.js?v=20261219c" defer></script>
+</head>
+<body class="wpage">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="350 388 1220 214">
+    <g style="fill:var(--logo-word,#fff)"><path d="M415.28 442.54h-61.88v-50.1h180.94v50.1h-61.89v156.18h-57.17z"/><path d="M751.5 393.94h42.13v195.13H751.5z"/><path d="M927.82 547.25c17.4 0 27.43-6.61 27.43-18.39v-.58c0-10.92-8.86-18.1-28.02-18.1h-43.640v37.07zm-8.26-76.15c17.4 0 27.13-5.740 27.13-17.53V453c0-10.91-8.85-17.24-25.95-17.24h-37.15v35.34zm-91.71-80.16h105.86c25.96 0 44.24 6.32 56.33 18.1 8.25 8.05 13.270 18.68 13.27 32.47v.58c0 23.27-13.57 37.07-31.85 44.82 25.07 8.05 41 21.84 41 49.13v.58c0 34.48-28.9 55.45-78.15 55.45H827.85z"/><path d="M1026.92 505.1V390.94h54.04v113c0 29.35 14 43.29 35.4 43.29s35.39-13.36 35.39-41.83V390.94h54.05v112.72c0 65.65-35.4 94.4-89.99 94.4-54.6 0-88.89-29.33-88.890-92.96"/><path d="M545.96 391.980h121.4s70.82 1.13 59.58 83.18c0 0-9 47.21-71.95 47.21l65.2 68.57h-65.2L548.21 478.54l113.53 1.12s46.09-15.74 5.62-43.84l-121.4-1.13z"/></g>
+    <g style="fill:var(--logo-z1,#0069FE)"><path d="M1221.14 391.38h164.34l-35.77 40.25-128.57 2.24z"/><path d="m1379.5 591.18-174.640-1.07 122.49-133.89 51.43-1.11-69.11 81.19s-13.9 11.77 7.82 11.77h29.93s10.13 1.68 5.99-5.22z"/></g>
+    <g style="fill:var(--logo-z2,#C5FB07)"><path d="m1353.41 542.69 82.38-95.87c20.13-16.77-2.23-15.65-2.23-15.65l-58.14-3.36 34.66-36.9 140.87 1.12-171.45 199.15"/><path d="M1448.09 547.68h118.51l-36.9 42.27-125.21 1.2 35.78-43.47z"/></g>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav solid" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="nav__logo" aria-label="Tribuzz home"><svg class="logo" role="img" aria-label="Tribuzz"><use href="#logo"/></svg></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuList">Menu</button>
+    <ul id="menuList">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="work.html" class="act">Work</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#why">Why us</a></li>
+      <li><a href="index.html#people">People</a></li>
+      <li><a class="btn btn--lime" href="index.html#contact">Let's Talk</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="wh">
+    <div class="wrap">
+      <a class="back" href="index.html#work">← Back to home</a>
+      <h1 class="x" id="wTitle">Our work</h1>
+      <p class="wh__intro" id="wIntro"></p>
+      <div class="tabs" role="tablist" aria-label="Work categories" id="tabs"></div>
+      <div class="subs" id="subs" aria-label="Filter posts"></div>
+    </div>
+  </header>
+
+  <section class="wrap">
+    <div class="gal" id="gal" aria-live="polite"></div>
+    <p class="gal__note" id="galNote"></p>
+  </section>
+
+  <section class="wcta">
+    <div class="wrap">
+      <h2 class="x">Want work<br>like this?</h2>
+      <a class="btn btn--dark" href="index.html#contact">Start a Project →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wfoot">
+  <div class="wrap base">
+    <svg class="logo logo--foot" role="img" aria-label="Tribuzz"><use href="#logo"/></svg>
+    <span id="yr">© 2026 Tribuzz</span>
+    <a href="#top" id="toTop">Back to top ↑</a>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Work viewer">
+  <button class="lb__x" id="lbClose">Close</button>
+  <button class="lb__nav lb__prev" id="lbPrev" aria-label="Previous">←</button>
+  <div class="lb__stage" id="lbStage"></div>
+  <button class="lb__nav lb__next" id="lbNext" aria-label="Next">→</button>
+  <p class="lb__cap" id="lbCap"></p>
+</dialog>
+
+</body>
+</html>

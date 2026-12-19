@@ -15,3 +15,6 @@ Create a free form at https://formspree.io, copy its endpoint URL, and paste it 
 
 ## Caching
 `index.html` loads CSS and JS with a `?v=` version. After changing `css/` or `js/`, bump that value so visitors get the new files straight away. Dashboard edits to `content/site.json` need no bump: the page always revalidates it.
+
+## Work (portfolio)
+The home page shows three category cards (Media Production, Photography, Content Creation). Each opens `work.html#media-production`, `#photography` or `#content-creation`, a gallery page with a viewer. Content Creation has Reels / Carousels / Static posts filters. Add videos and photos in the dashboard under **Work (portfolio)**.

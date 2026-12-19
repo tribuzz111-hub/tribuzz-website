@@ -23,7 +23,7 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   let DATA = {};
   try { DATA = await (window.__site || fetch('content/site.json', { cache: 'no-cache' })).then(r => r.json()); } catch { console.warn('content/site.json could not be loaded'); }
   const C = DATA.contact || {};
-  const PROJECTS = DATA.projects || [], SERVICES = DATA.services || [], WHY = DATA.why || [];
+  const WORK = DATA.work || {}, SERVICES = DATA.services || [], WHY = DATA.why || [];
   const METRICS = DATA.metrics || [], CLIENT_LOGOS = DATA.clients || [];
 
   /* ---------- Reveal on scroll ---------- */
@@ -102,33 +102,35 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   const closeVideo = () => { dlg.close(); };
   dlg.addEventListener('close', () => { player.innerHTML = ''; });
 
-  /* ---------- Work ---------- */
+  /* ---------- Work: three categories, each opens its own page ---------- */
+  const CATS = [
+    { key: 'media', slug: 'media-production', title: 'Media Production', unit: 'video' },
+    { key: 'photo', slug: 'photography', title: 'Photography', unit: 'photo' },
+    { key: 'content', slug: 'content-creation', title: 'Content Creation', unit: 'post' },
+  ];
   const grid = $('#grid');
-  grid.innerHTML = PROJECTS.map((p, i) => {
-    const vid = isVideoFile(p.video), emb = embed(p.videoUrl), hasVid = !!(vid || emb);
-    const cover = url(p.image) || emb?.thumb || '';
+  grid.innerHTML = CATS.map((c, i) => {
+    const w = WORK[c.key] || {}, n = (w.items || []).length;
+    const vid = isVideoFile(w.coverVideo), cover = url(w.cover);
     const media = vid
       ? `<video data-src="${esc(vid)}" muted loop playsinline preload="none"${cover ? ` poster="${esc(cover)}"` : ''}></video>`
-      : (cover ? `<img src="${esc(cover)}" alt="${esc(p.name)}" loading="lazy">` : '');
+      : (cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : '');
     return `
-    <a class="card rv" data-i="${i}"${hasVid ? ' data-video' : ''} href="${esc(url(p.link) || '#work')}"${!hasVid && url(p.link).startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>
-      <div class="ph">${media}${esc(p.label)}<em aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></em></div>
-      <div class="meta"><h3 class="x">${esc(p.name)}</h3><small>${esc(p.category)}</small></div>
-    </a>`; }).join('') + `
-    <a class="more rv" href="#work"><span class="x">All<br>work →</span><p>Campaigns, content, branding and production from every discipline.</p></a>`;
+    <a class="card cat rv" href="work.html#${c.slug}" style="transition-delay:${i * .08}s">
+      <div class="ph">${media}<span class="cat__n">${pad(i)}</span><span class="cat__go" aria-hidden="true">→</span></div>
+      <div class="meta"><h3 class="x">${esc(w.title || c.title)}</h3><small>${n ? `${n} ${c.unit}${n > 1 ? 's' : ''}` : 'Coming soon'}</small></div>
+    </a>`;
+  }).join('');
 
-  // card videos load only when they get close to the screen
+  // cover videos load only when they get close to the screen
   const vio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; vio.unobserve(e.target);
     e.target.preload = 'metadata'; e.target.src = e.target.dataset.src;
   }), { rootMargin: '400px 0px' });
-  $$('video[data-src]', grid).forEach(v => vio.observe(v));
-
-  // video cards: open player on click, preview loop on hover (desktop) or when visible (touch)
-  $$('.card[data-video]', grid).forEach(card => {
-    const p = PROJECTS[card.dataset.i], v = $('video', card);
-    card.addEventListener('click', e => { e.preventDefault(); openVideo(p.video, p.videoUrl, p.name); });
-    if (!v || RM) return;
+  $$('video[data-src]', grid).forEach(v => {
+    vio.observe(v);
+    if (RM) return;
+    const card = v.closest('.card');
     if (FINE) { card.addEventListener('pointerenter', () => v.play().catch(() => {})); card.addEventListener('pointerleave', () => v.pause()); }
     else new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .6 }).observe(v);
   });

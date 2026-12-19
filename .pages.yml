@@ -23,22 +23,91 @@ content:
           - { name: tiktok, label: TikTok link, type: string }
           - { name: linkedin, label: LinkedIn link, type: string }
 
-      - name: projects
-        label: Projects (Work section)
+      - name: work
+        label: Work (portfolio)
         type: object
-        list: true
         fields:
-          - { name: name, label: Project name, type: string, required: true }
-          - { name: category, label: Category, type: string }
-          - { name: label, label: Short label on the picture, type: string }
-          - { name: image, label: Cover image (also the video thumbnail), type: image }
-          - name: video
-            label: Video file (MP4, under 20 MB works best)
-            type: file
-            options:
-              extensions: [mp4, webm, m4v]
-              maxsize: 25MB
-          - { name: link, label: Link for projects without a video (case study, Instagram post), type: string }
+          - name: media
+            label: Media Production
+            type: object
+            fields:
+              - { name: title, label: Section title, type: string }
+              - { name: intro, label: Short intro, type: text }
+              - { name: cover, label: Card cover image (home page), type: image }
+              - name: coverVideo
+                label: Card cover video (home page, optional)
+                type: file
+                options:
+                  extensions: [mp4, webm, m4v]
+                  maxsize: 25MB
+              - name: items
+                label: Videos
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Title, type: string, required: true }
+                  - { name: client, label: Client / brand, type: string }
+                  - name: video
+                    label: Video file (MP4, under 20 MB works best)
+                    type: file
+                    options:
+                      extensions: [mp4, webm, m4v]
+                      maxsize: 25MB
+                  - { name: poster, label: Thumbnail image (optional), type: image }
+          - name: photo
+            label: Photography
+            type: object
+            fields:
+              - { name: title, label: Section title, type: string }
+              - { name: intro, label: Short intro, type: text }
+              - { name: cover, label: Card cover image (home page), type: image }
+              - name: items
+                label: Photos
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Title, type: string, required: true }
+                  - { name: client, label: Client / brand, type: string }
+                  - { name: image, label: Photo, type: image, required: true }
+          - name: content
+            label: Content Creation
+            type: object
+            fields:
+              - { name: title, label: Section title, type: string }
+              - { name: intro, label: Short intro, type: text }
+              - { name: cover, label: Card cover image (home page), type: image }
+              - name: coverVideo
+                label: Card cover video (home page, optional)
+                type: file
+                options:
+                  extensions: [mp4, webm, m4v]
+                  maxsize: 25MB
+              - name: items
+                label: Posts
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Title, type: string, required: true }
+                  - { name: client, label: Client / brand, type: string }
+                  - name: type
+                    label: Type
+                    type: select
+                    options:
+                      values:
+                        - { value: reel, label: Reel (video) }
+                        - { value: carousel, label: Carousel (several images) }
+                        - { value: static, label: Static post (one image) }
+                  - name: video
+                    label: Reel video (MP4, for reels)
+                    type: file
+                    options:
+                      extensions: [mp4, webm, m4v]
+                      maxsize: 25MB
+                  - name: images
+                    label: Images (one for a static post, several for a carousel)
+                    type: image
+                    options:
+                      multiple: true
 
       - name: services
         label: Services

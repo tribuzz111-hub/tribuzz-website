@@ -117,7 +117,7 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
       : (cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : '');
     return `
     <a class="card cat rv" href="work.html#${c.slug}" style="transition-delay:${i * .08}s">
-      <div class="ph">${media}<span class="cat__n">${pad(i)}</span><span class="cat__go" aria-hidden="true">→</span></div>
+      <div class="ph">${media}<span class="cat__go" aria-hidden="true">→</span></div>
       <div class="meta"><h3 class="x">${esc(w.title || c.title)}</h3><small>${n ? `${n} ${c.unit}${n > 1 ? 's' : ''}` : 'Coming soon'}</small></div>
     </a>`;
   }).join('');

@@ -235,7 +235,12 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
     if (C.formEndpoint) {
       send.disabled = true; say('Sending…');
       try {
-        const res = await fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const body = new FormData();
+        Object.entries(data).forEach(([k, v]) => body.append(k, v));
+        body.append('_subject', 'New project enquiry — ' + data.name);
+        body.append('_replyto', data.email);
+        // FormData keeps this a "simple" request, so the browser sends no CORS preflight.
+        const res = await fetch(C.formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body });
         if (!res.ok) throw new Error(res.status);
         form.reset(); form.classList.add('sent');
         say('Thanks! Your message is in. We\'ll get back to you within one business day.', 'ok');

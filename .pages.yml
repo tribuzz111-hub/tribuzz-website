@@ -22,7 +22,6 @@ content:
           - { name: instagram, label: Instagram link, type: string }
           - { name: tiktok, label: TikTok link, type: string }
           - { name: linkedin, label: LinkedIn link, type: string }
-          - { name: behance, label: Behance link, type: string }
 
       - name: projects
         label: Projects (Work section)
@@ -39,7 +38,7 @@ content:
             options:
               extensions: [mp4, webm, m4v]
               maxsize: 25MB
-          - { name: link, label: Link for projects without a video (Behance, case study), type: string }
+          - { name: link, label: Link for projects without a video (case study, Instagram post), type: string }
 
       - name: services
         label: Services
@@ -84,14 +83,3 @@ content:
         fields:
           - { name: name, label: Client name, type: string, required: true }
           - { name: logo, label: Logo, type: image }
-
-      - name: testimonials
-        label: Testimonials
-        type: object
-        list: true
-        fields:
-          - { name: quote, label: Quote, type: text, required: true }
-          - { name: name, label: Client name, type: string }
-          - { name: role, label: Role and company, type: string }
-          - { name: photo, label: Photo, type: image }
-          - { name: placeholder, label: Still a placeholder (greyed out), type: boolean }

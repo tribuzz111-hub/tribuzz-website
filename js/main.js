@@ -5,7 +5,6 @@
 /* Content lives in content/site.json and is edited from the admin
    dashboard (Pages CMS). Fixed lists below are part of the design. */
 
-const DISCIPLINES = ['Photography', 'Videography', 'Fashion Campaigns', 'Commercial Production', 'Product Photography', 'Reel Production', 'Behind the Scenes'];
 const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social Media', 'Performance Ads', 'Not sure yet'];
 
 /* =========================================================
@@ -25,7 +24,7 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   try { DATA = await (window.__site || fetch('content/site.json')).then(r => r.json()); } catch { console.warn('content/site.json could not be loaded'); }
   const C = DATA.contact || {};
   const PROJECTS = DATA.projects || [], SERVICES = DATA.services || [], WHY = DATA.why || [];
-  const METRICS = DATA.metrics || [], CLIENT_LOGOS = DATA.clients || [], TESTIMONIALS = DATA.testimonials || [];
+  const METRICS = DATA.metrics || [], CLIENT_LOGOS = DATA.clients || [];
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -185,41 +184,14 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   }), { threshold: .5 });
   $$('strong', met).forEach(el => mio.observe(el));
 
-  /* ---------- Before / after ---------- */
-  const cmp = $('#cmp');
-  $('#cmpR').addEventListener('input', e => cmp.style.setProperty('--p', e.target.value + '%'));
-
-  /* ---------- Production disciplines ---------- */
-  $('#disc').innerHTML = DISCIPLINES.map((d, i) => `<span>${esc(d)}</span>${i < DISCIPLINES.length - 1 ? '<i aria-hidden="true">/</i>' : ''}`).join('');
-
   /* ---------- Client marquee ---------- */
   const logo = (c, hidden) => `<div${hidden ? ' aria-hidden="true"' : ''}>${url(c.logo) ? `<img src="${esc(url(c.logo))}" alt="${hidden ? '' : esc(c.name)}" style="max-width:70%;max-height:48px;object-fit:contain">` : esc(c.name)}</div>`;
   $('#mq').innerHTML = CLIENT_LOGOS.map(c => logo(c)).join('') + CLIENT_LOGOS.map(c => logo(c, true)).join('');
 
-  /* ---------- Testimonials slider ---------- */
-  const track = $('#tTrack'), dots = $('#tDots');
-  track.innerHTML = TESTIMONIALS.map((t, i) => `
-    <figure class="tst__item${t.placeholder ? ' ph-q' : ''}" data-i="${i}">
-      <blockquote>${esc(t.quote)}</blockquote>
-      <figcaption class="tst__who"><span aria-hidden="true">${url(t.photo) ? img(t.photo) : esc(String(t.name || '').trim()[0] || '•')}</span><div><b>${esc(t.name)}</b><small>${esc(t.role)}</small></div></figcaption>
-    </figure>`).join('');
-  dots.innerHTML = TESTIMONIALS.map((_, i) => `<button aria-label="Testimonial ${i + 1}" data-i="${i}"></button>`).join('');
-  let ti = 0, timer;
-  const show = i => {
-    ti = (i + TESTIMONIALS.length) % TESTIMONIALS.length;
-    $$('.tst__item', track).forEach(el => el.classList.toggle('on', +el.dataset.i === ti));
-    $$('button', dots).forEach(b => b.setAttribute('aria-current', +b.dataset.i === ti));
-  };
-  const auto = () => { clearInterval(timer); if (!RM) timer = setInterval(() => show(ti + 1), 6500); };
-  $('#tPrev').addEventListener('click', () => { show(ti - 1); auto(); });
-  $('#tNext').addEventListener('click', () => { show(ti + 1); auto(); });
-  $$('button', dots).forEach(b => b.addEventListener('click', () => { show(+b.dataset.i); auto(); }));
-  if (TESTIMONIALS.length) { show(0); auto(); }
-
   /* ---------- Contact details ---------- */
   const wa = String(C.whatsapp || '').replace(/\D/g, '');
   const blank = t => `<span class="blank">${t}</span>`;
-  const socials = [['Instagram', C.instagram], ['TikTok', C.tiktok], ['LinkedIn', C.linkedin], ['Behance', C.behance]];
+  const socials = [['Instagram', C.instagram], ['TikTok', C.tiktok], ['LinkedIn', C.linkedin]];
   $('#ci').innerHTML = `
     <div><b>Say hello</b>
       ${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : blank('Email address to add')}

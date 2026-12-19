@@ -28,11 +28,6 @@
       "color": "#C5D82D"
     },
     {
-      "name": "Creative Direction",
-      "description": "The big idea and the look that carries it, from first concept to final frame.",
-      "color": "#45464F"
-    },
-    {
       "name": "Content Creation",
       "description": "Platform-native content made for how people actually scroll, watch and share.",
       "color": "#0069FE"
@@ -121,26 +116,6 @@
     },
     {
       "name": "Client logo"
-    }
-  ],
-  "testimonials": [
-    {
-      "quote": "Client testimonials appear here once each client has approved their words.",
-      "name": "Client name",
-      "role": "Role, Company",
-      "placeholder": true
-    },
-    {
-      "quote": "A second approved quote goes here, ideally about a result Tribuzz delivered.",
-      "name": "Client name",
-      "role": "Role, Company",
-      "placeholder": true
-    },
-    {
-      "quote": "A third approved quote goes here.",
-      "name": "Client name",
-      "role": "Role, Company",
-      "placeholder": true
     }
   ]
 }

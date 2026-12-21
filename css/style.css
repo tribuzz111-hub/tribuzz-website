@@ -179,19 +179,13 @@ button,input,textarea,select{font:inherit;color:inherit}
 .svc h2{font-size:clamp(40px,5.6vw,92px)}
 .svc .sec-top>p{color:var(--mut);max-width:360px}
 .sg{display:flex;gap:48px;flex-wrap:wrap;align-items:flex-start}
-.sl{list-style:none;margin:0;padding:0;flex:999 1 560px}
+.sl{list-style:none;margin:0;padding:0;flex:1 1 100%}
 .sl li{border-top:1px solid var(--line)}
 .sl li:last-child{border-bottom:1px solid var(--line)}
-.sl button{width:100%;display:flex;gap:24px;align-items:baseline;text-align:left;background:none;border:0;color:var(--wh);padding:18px 14px;cursor:pointer;transition:background .25s,color .25s,padding .35s var(--ease)}
-.sl button b{font:700 15px Roboto,sans-serif;min-width:30px}
-.sl button span{font-size:clamp(28px,4vw,62px)}
-.sl button[aria-current=true]{background:var(--li);color:var(--ch);padding-left:26px}
-.sl button:hover:not([aria-current=true]) span{color:var(--li)}
-.prev{flex:1 1 320px;position:sticky;top:96px;display:flex;flex-direction:column;gap:18px}
-.prev .ph{aspect-ratio:4/5;transition:background .4s}
-.prev h3{color:var(--li);font-size:30px}
-.prev p{margin:0;color:#D9DBE0}
-.prev .ph b{position:absolute;left:18px;top:14px;font:900 120px Archivo,sans-serif;font-stretch:125%;opacity:.25;line-height:1}
+.sl li{display:flex;gap:24px;align-items:baseline;color:var(--wh);padding:18px 14px;transition:background .25s,color .25s,padding .35s var(--ease)}
+.sl li b{font:700 15px Roboto,sans-serif;min-width:30px}
+.sl li span{font-size:clamp(28px,4vw,62px)}
+.sl li:hover{background:var(--li);color:var(--ch);padding-left:26px}
 
 /* =========================================================
    WHY CHOOSE US

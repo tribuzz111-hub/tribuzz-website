@@ -503,35 +503,27 @@
   "services": [
     {
       "name": "Marketing Strategy",
-      "description": "Research, positioning and go-to-market plans that give every creative idea a business reason to exist.",
-      "color": "#0069FE",
-      "image": "assets/uploads/services/spot-wash-company-profile.jpg"
+      "description": "Research, positioning and go-to-market plans that give every creative idea a business reason to exist."
     },
     {
       "name": "Branding & Visual Identity",
-      "description": "Names, wordmarks, systems and guidelines built to stand out and scale across every touchpoint.",
-      "color": "#C5D82D",
-      "image": "assets/uploads/services/spot-wash-brand-guidelines.jpg"
+      "description": "Names, wordmarks, systems and guidelines built to stand out and scale across every touchpoint."
     },
     {
       "name": "Content Creation",
-      "description": "Platform-native content made for how people actually scroll, watch and share.",
-      "color": "#0069FE"
+      "description": "Platform-native content made for how people actually scroll, watch and share."
     },
     {
       "name": "Media Production",
-      "description": "Photo, video and commercial shoots, produced from pre-production to final grade.",
-      "color": "#3A3B44"
+      "description": "Photo, video and commercial shoots, produced from pre-production to final grade."
     },
     {
       "name": "Social Media Management",
-      "description": "Calendars, community and reporting that keep a brand present and growing every day.",
-      "color": "#C5D82D"
+      "description": "Calendars, community and reporting that keep a brand present and growing every day."
     },
     {
       "name": "Performance Marketing",
-      "description": "Paid media planned, tested and optimised against the numbers that matter to you.",
-      "color": "#0069FE"
+      "description": "Paid media planned, tested and optimised against the numbers that matter to you."
     }
   ],
   "why": [

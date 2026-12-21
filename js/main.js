@@ -149,21 +149,7 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   /* ---------- Services ---------- */
   const list = $('#svcList');
   list.innerHTML = SERVICES.map((s, i) =>
-    `<li><button data-i="${i}" aria-current="${i === 0}"><b>${pad(i)}</b><span class="x">${esc(s.name)}</span></button></li>`).join('');
-  const pick = i => {
-    const { name, description: desc, color, image } = SERVICES[i];
-    const col = /^#[0-9a-f]{3,8}$/i.test(color || '') ? color : '#0069FE';
-    $$('button', list).forEach(b => b.setAttribute('aria-current', b.dataset.i == i));
-    $('#svcName').textContent = name; $('#svcDesc').textContent = desc; $('#svcNum').textContent = pad(i);
-    const ph = $('#svcPh'); ph.style.background = col; ph.style.color = col === '#C5D82D' ? '#2B2C33' : '#E6E8EE';
-    $('#svcTag').textContent = name + ' work preview';
-    $('#svcPh img')?.remove(); if (url(image)) ph.insertAdjacentHTML('afterbegin', img(image, name));
-  };
-  $$('button', list).forEach(b => {
-    b.addEventListener('click', () => pick(+b.dataset.i));
-    if (FINE) b.addEventListener('pointerenter', () => pick(+b.dataset.i));
-  });
-  if (SERVICES.length) pick(0);
+    `<li><b>${pad(i)}</b><span class="x">${esc(s.name)}</span></li>`).join('');
 
   /* ---------- Why choose us ---------- */
   $('#whyGrid').innerHTML = WHY.map((w, i) =>

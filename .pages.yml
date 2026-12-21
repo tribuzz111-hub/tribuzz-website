@@ -118,16 +118,6 @@ content:
         fields:
           - { name: name, label: Service name, type: string, required: true }
           - { name: description, label: Description, type: text }
-          - name: color
-            label: Preview colour
-            type: select
-            options:
-              values:
-                - { value: "#0069FE", label: Electric blue }
-                - { value: "#C5D82D", label: Lime }
-                - { value: "#45464F", label: Grey }
-                - { value: "#3A3B44", label: Charcoal }
-          - { name: image, label: Preview image, type: image }
 
       - name: why
         label: Why choose us

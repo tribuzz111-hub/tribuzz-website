@@ -440,6 +440,21 @@
           "images": [
             "assets/uploads/work/content/static-salem-stone-right-stone.jpg"
           ]
+        },
+        {
+          "title": "Every Space Has Its Own Character",
+          "client": "Mahmoud Abdul-Kader Creations",
+          "type": "carousel",
+          "images": [
+            "assets/uploads/work/content/carousel-mak-quixotic-auto-01.jpg",
+            "assets/uploads/work/content/carousel-mak-quixotic-auto-02.jpg",
+            "assets/uploads/work/content/carousel-mak-quixotic-auto-03.jpg",
+            "assets/uploads/work/content/carousel-mak-quixotic-auto-04.jpg",
+            "assets/uploads/work/content/carousel-mak-quixotic-auto-05.jpg",
+            "assets/uploads/work/content/carousel-mak-quixotic-auto-06.jpg",
+            "assets/uploads/work/content/carousel-mak-quixotic-auto-07.jpg",
+            "assets/uploads/work/content/carousel-mak-quixotic-auto-08.jpg"
+          ]
         }
       ]
     }

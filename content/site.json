@@ -400,6 +400,46 @@
           "images": [
             "assets/uploads/work/content/oceanix-kids-qa.jpg"
           ]
+        },
+        {
+          "title": "Winter Drop: Coming Soon",
+          "client": "ilo",
+          "type": "static",
+          "images": [
+            "assets/uploads/work/content/static-ilo-winter-drop.jpg"
+          ]
+        },
+        {
+          "title": "Introducing Quixotic Auto",
+          "client": "Mahmoud Abdul-Kader Creations",
+          "type": "static",
+          "images": [
+            "assets/uploads/work/content/static-mak-introducing-quixotic-auto.jpg"
+          ]
+        },
+        {
+          "title": "Your Space, Your Marble Piece",
+          "client": "Salem Stone",
+          "type": "static",
+          "images": [
+            "assets/uploads/work/content/static-salem-stone-marble-piece.jpg"
+          ]
+        },
+        {
+          "title": "Different Perspective",
+          "client": "Mahmoud Abdul-Kader Creations",
+          "type": "static",
+          "images": [
+            "assets/uploads/work/content/static-mak-different-perspective.jpg"
+          ]
+        },
+        {
+          "title": "The Right Stone Sets the Tone",
+          "client": "Salem Stone",
+          "type": "static",
+          "images": [
+            "assets/uploads/work/content/static-salem-stone-right-stone.jpg"
+          ]
         }
       ]
     }

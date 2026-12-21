@@ -346,25 +346,37 @@
   "metrics": [
     {
       "label": "Revenue generated for clients",
-      "suffix": "M",
+      "value": 120,
+      "suffix": "M+",
       "decimals": 0
     },
     {
       "label": "Content views",
+      "value": 850,
       "suffix": "M+",
       "decimals": 0
     },
     {
       "label": "Average return on ad spend",
+      "value": 8.5,
       "suffix": "×",
       "decimals": 1
     },
     {
       "label": "Projects delivered",
+      "value": 1200,
+      "suffix": "+",
       "decimals": 0
     },
     {
       "label": "Brands supported",
+      "value": 350,
+      "suffix": "+",
+      "decimals": 0
+    },
+    {
+      "label": "Hours of content produced",
+      "value": 15000,
       "suffix": "+",
       "decimals": 0
     }

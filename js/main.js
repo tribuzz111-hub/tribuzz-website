@@ -24,7 +24,7 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   try { DATA = await (window.__site || fetch('content/site.json', { cache: 'no-cache' })).then(r => r.json()); } catch { console.warn('content/site.json could not be loaded'); }
   const C = DATA.contact || {};
   const WORK = DATA.work || {}, SERVICES = DATA.services || [], WHY = DATA.why || [];
-  const METRICS = DATA.metrics || [], CLIENT_LOGOS = DATA.clients || [];
+  const METRICS = DATA.metrics || [];
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -180,15 +180,11 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
     const t0 = performance.now(), D = RM ? 0 : 1600;
     const tick = t => {
       const p = D ? Math.min(1, (t - t0) / D) : 1, v = +m.value * (1 - (1 - p) ** 3);
-      e.target.textContent = v.toFixed(+m.decimals || 0) + (m.suffix || ''); if (p < 1) requestAnimationFrame(tick);
+      e.target.textContent = v.toLocaleString('en-US', { minimumFractionDigits: +m.decimals || 0, maximumFractionDigits: +m.decimals || 0 }) + (m.suffix || ''); if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }), { threshold: .5 });
   $$('strong', met).forEach(el => mio.observe(el));
-
-  /* ---------- Client marquee ---------- */
-  const logo = (c, hidden) => `<div${hidden ? ' aria-hidden="true"' : ''}>${url(c.logo) ? `<img src="${esc(url(c.logo))}" alt="${hidden ? '' : esc(c.name)}" style="max-width:70%;max-height:48px;object-fit:contain">` : esc(c.name)}</div>`;
-  $('#mq').innerHTML = CLIENT_LOGOS.map(c => logo(c)).join('') + CLIENT_LOGOS.map(c => logo(c, true)).join('');
 
   /* ---------- Contact details ---------- */
   const wa = String(C.whatsapp || '').replace(/\D/g, '');
@@ -276,10 +272,6 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
 
   $('#closeDlg').addEventListener('click', closeVideo);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-
-  /* ---------- Pause looping animations while off screen ---------- */
-  const pio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
-  pio.observe($('#mq'));
 
   /* ---------- Footer year + init ---------- */
   $('#yr').textContent = '© ' + new Date().getFullYear() + ' Tribuzz';

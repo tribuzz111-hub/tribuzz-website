@@ -23,7 +23,6 @@ content:
           - { name: formEndpoint, label: Contact form endpoint (from Formspree, e.g. https://formspree.io/f/xxxx), type: string }
           - { name: instagram, label: Instagram link, type: string }
           - { name: tiktok, label: TikTok link, type: string }
-          - { name: linkedin, label: LinkedIn link, type: string }
 
       - name: work
         label: Work (portfolio)

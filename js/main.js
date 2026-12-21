@@ -193,7 +193,7 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   $('#ci').innerHTML = `
     <div><b>Say hello</b>
       ${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : blank('Email address to add')}
-      ${C.phone ? `<a href="tel:${esc(String(C.phone).replace(/[^\d+]/g, ''))}">${esc(C.phone)}</a>` : blank('Phone number to add')}
+      ${[C.phone, C.phone2].filter(Boolean).map(ph => `<a href="tel:${esc(String(ph).replace(/[^\d+]/g, ''))}">${esc(ph)}</a>`).join('') || blank('Phone number to add')}
       <a class="wa" href="${wa ? 'https://wa.me/' + wa : '#contact'}"${wa ? ' target="_blank" rel="noopener"' : ''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></svg>WhatsApp</a></div>
     <div><b>Follow</b>${socials.map(([n, u]) => `<a href="${esc(url(u) || '#contact')}"${url(u) ? ' target="_blank" rel="noopener"' : ''}>${n}</a>`).join('')}</div>`;
 

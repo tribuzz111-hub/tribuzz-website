@@ -17,6 +17,7 @@ content:
         fields:
           - { name: email, label: Email shown on the site, type: string }
           - { name: phone, label: Phone number, type: string }
+          - { name: phone2, label: Second phone number, type: string }
           - { name: whatsapp, label: WhatsApp number (with country code, e.g. 201001234567), type: string }
           - { name: formEndpoint, label: Contact form endpoint (from Formspree, e.g. https://formspree.io/f/xxxx), type: string }
           - { name: instagram, label: Instagram link, type: string }

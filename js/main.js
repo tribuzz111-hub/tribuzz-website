@@ -176,7 +176,7 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   const was = [C.whatsapp, C.whatsapp2].filter(Boolean);
   const waIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></svg>';
   const blank = t => `<span class="blank">${t}</span>`;
-  const socials = [['Instagram', C.instagram], ['TikTok', C.tiktok], ['LinkedIn', C.linkedin]];
+  const socials = [['Instagram', C.instagram], ['TikTok', C.tiktok]];
   $('#ci').innerHTML = `
     <div><b>Say hello</b>
       ${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : blank('Email address to add')}

@@ -1,6 +1,10 @@
 {
   "contact": {
     "email": "tribuzzagency@tribuzz.site",
+    "phone": "+20 10 92238586",
+    "phone2": "+20 11 48587668",
+    "whatsapp": "+20 10 92238586",
+    "whatsapp2": "+20 10 44489174",
     "instagram": "https://www.instagram.com/tri.buzz_?cnvx=dDllcWlyd2ZoMWth",
     "tiktok": "https://www.tiktok.com/@tribuzz_?_r=1&_t=ZS-9CHDnVnZXBF",
     "formEndpoint": "https://formspree.io/f/maejdzkr"
@@ -551,25 +555,37 @@
   "metrics": [
     {
       "label": "Revenue generated for clients",
-      "suffix": "M",
+      "value": 120,
+      "suffix": "M+",
       "decimals": 0
     },
     {
       "label": "Content views",
+      "value": 850,
       "suffix": "M+",
       "decimals": 0
     },
     {
       "label": "Average return on ad spend",
+      "value": 8.5,
       "suffix": "×",
       "decimals": 1
     },
     {
       "label": "Projects delivered",
+      "value": 1200,
+      "suffix": "+",
       "decimals": 0
     },
     {
       "label": "Brands supported",
+      "value": 350,
+      "suffix": "+",
+      "decimals": 0
+    },
+    {
+      "label": "Hours of content produced",
+      "value": 15000,
       "suffix": "+",
       "decimals": 0
     }

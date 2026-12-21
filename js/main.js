@@ -24,7 +24,7 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   try { DATA = await (window.__site || fetch('content/site.json', { cache: 'no-cache' })).then(r => r.json()); } catch { console.warn('content/site.json could not be loaded'); }
   const C = DATA.contact || {};
   const WORK = DATA.work || {}, SERVICES = DATA.services || [], WHY = DATA.why || [];
-  const METRICS = DATA.metrics || [], CLIENT_LOGOS = DATA.clients || [];
+  const METRICS = DATA.metrics || [];
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -180,25 +180,22 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
     const t0 = performance.now(), D = RM ? 0 : 1600;
     const tick = t => {
       const p = D ? Math.min(1, (t - t0) / D) : 1, v = +m.value * (1 - (1 - p) ** 3);
-      e.target.textContent = v.toFixed(+m.decimals || 0) + (m.suffix || ''); if (p < 1) requestAnimationFrame(tick);
+      e.target.textContent = v.toLocaleString('en-US', { minimumFractionDigits: +m.decimals || 0, maximumFractionDigits: +m.decimals || 0 }) + (m.suffix || ''); if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }), { threshold: .5 });
   $$('strong', met).forEach(el => mio.observe(el));
 
-  /* ---------- Client marquee ---------- */
-  const logo = (c, hidden) => `<div${hidden ? ' aria-hidden="true"' : ''}>${url(c.logo) ? `<img src="${esc(url(c.logo))}" alt="${hidden ? '' : esc(c.name)}" style="max-width:70%;max-height:48px;object-fit:contain">` : esc(c.name)}</div>`;
-  $('#mq').innerHTML = CLIENT_LOGOS.map(c => logo(c)).join('') + CLIENT_LOGOS.map(c => logo(c, true)).join('');
-
   /* ---------- Contact details ---------- */
-  const wa = String(C.whatsapp || '').replace(/\D/g, '');
+  const was = [C.whatsapp, C.whatsapp2].filter(Boolean);
+  const waIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></svg>';
   const blank = t => `<span class="blank">${t}</span>`;
   const socials = [['Instagram', C.instagram], ['TikTok', C.tiktok], ['LinkedIn', C.linkedin]];
   $('#ci').innerHTML = `
     <div><b>Say hello</b>
       ${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : blank('Email address to add')}
-      ${C.phone ? `<a href="tel:${esc(String(C.phone).replace(/[^\d+]/g, ''))}">${esc(C.phone)}</a>` : blank('Phone number to add')}
-      <a class="wa" href="${wa ? 'https://wa.me/' + wa : '#contact'}"${wa ? ' target="_blank" rel="noopener"' : ''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></svg>WhatsApp</a></div>
+      ${[C.phone, C.phone2].filter(Boolean).map(ph => `<a href="tel:${esc(String(ph).replace(/[^\d+]/g, ''))}">${esc(ph)}</a>`).join('') || blank('Phone number to add')}
+      ${was.length ? was.map(n => `<a class="wa" href="https://wa.me/${String(n).replace(/\D/g, '')}" target="_blank" rel="noopener">${waIcon}WhatsApp ${was.length > 1 ? esc(n) : ''}</a>`).join('') : `<a class="wa" href="#contact">${waIcon}WhatsApp</a>`}</div>
     <div><b>Follow</b>${socials.map(([n, u]) => `<a href="${esc(url(u) || '#contact')}"${url(u) ? ' target="_blank" rel="noopener"' : ''}>${n}</a>`).join('')}</div>`;
 
   /* ---------- Contact form ---------- */
@@ -276,10 +273,6 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
 
   $('#closeDlg').addEventListener('click', closeVideo);
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-
-  /* ---------- Pause looping animations while off screen ---------- */
-  const pio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
-  pio.observe($('#mq'));
 
   /* ---------- Footer year + init ---------- */
   $('#yr').textContent = '© ' + new Date().getFullYear() + ' Tribuzz';

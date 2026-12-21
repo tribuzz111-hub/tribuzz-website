@@ -47,8 +47,119 @@
     "photo": {
       "title": "Photography",
       "intro": "Product, fashion and campaign photography that tells the story in a single frame.",
-      "cover": "",
-      "items": []
+      "cover": "assets/uploads/work/photo/cover.jpg",
+      "items": [
+        {
+          "title": "Cap & Hoodie",
+          "client": "ILO Studio",
+          "image": "assets/uploads/work/photo/ilo-studio-01.jpg"
+        },
+        {
+          "title": "Showroom Hero",
+          "client": "Quixotic Auto",
+          "image": "assets/uploads/work/photo/quixotic-auto-01.jpg"
+        },
+        {
+          "title": "Panel Session",
+          "client": "Schneider Electric",
+          "image": "assets/uploads/work/photo/schneider-electric-01.jpg"
+        },
+        {
+          "title": "Expo Booth",
+          "client": "Raya Data Center",
+          "image": "assets/uploads/work/photo/raya-data-center-01.jpg"
+        },
+        {
+          "title": "Studio Portrait",
+          "client": "ILO Studio",
+          "image": "assets/uploads/work/photo/ilo-studio-02.jpg"
+        },
+        {
+          "title": "Crest Detail",
+          "client": "Quixotic Auto",
+          "image": "assets/uploads/work/photo/quixotic-auto-02.jpg"
+        },
+        {
+          "title": "Keynote",
+          "client": "Schneider Electric",
+          "image": "assets/uploads/work/photo/schneider-electric-02.jpg"
+        },
+        {
+          "title": "Booth Branding",
+          "client": "Raya Data Center",
+          "image": "assets/uploads/work/photo/raya-data-center-02.jpg"
+        },
+        {
+          "title": "Duo Campaign",
+          "client": "ILO Studio",
+          "image": "assets/uploads/work/photo/ilo-studio-03.jpg"
+        },
+        {
+          "title": "Showroom Floor",
+          "client": "Quixotic Auto",
+          "image": "assets/uploads/work/photo/quixotic-auto-03.jpg"
+        },
+        {
+          "title": "Energy Efficiency Campaign",
+          "client": "Schneider Electric",
+          "image": "assets/uploads/work/photo/schneider-electric-03.jpg"
+        },
+        {
+          "title": "Booth Signage",
+          "client": "Raya Data Center",
+          "image": "assets/uploads/work/photo/raya-data-center-03.jpg"
+        },
+        {
+          "title": "Hoodie Drop",
+          "client": "ILO Studio",
+          "image": "assets/uploads/work/photo/ilo-studio-04.jpg"
+        },
+        {
+          "title": "Headlight Study",
+          "client": "Quixotic Auto",
+          "image": "assets/uploads/work/photo/quixotic-auto-04.jpg"
+        },
+        {
+          "title": "Event Hall",
+          "client": "Schneider Electric",
+          "image": "assets/uploads/work/photo/schneider-electric-04.jpg"
+        },
+        {
+          "title": "Product Still",
+          "client": "ILO Studio",
+          "image": "assets/uploads/work/photo/ilo-studio-05.jpg"
+        },
+        {
+          "title": "Gold Lines",
+          "client": "Quixotic Auto",
+          "image": "assets/uploads/work/photo/quixotic-auto-05.jpg"
+        },
+        {
+          "title": "Red Room",
+          "client": "ILO Studio",
+          "image": "assets/uploads/work/photo/ilo-studio-06.jpg"
+        },
+        {
+          "title": "Bonnet Detail",
+          "client": "Quixotic Auto",
+          "image": "assets/uploads/work/photo/quixotic-auto-06.jpg"
+        },
+        {
+          "title": "Grey Hoodie",
+          "client": "ILO Studio",
+          "image": "assets/uploads/work/photo/ilo-studio-07.jpg"
+        },
+        {
+          "title": "Low Light",
+          "client": "ILO Studio",
+          "image": "assets/uploads/work/photo/ilo-studio-08.jpg"
+        },
+        {
+          "title": "Detail Shot",
+          "client": "ILO Studio",
+          "image": "assets/uploads/work/photo/ilo-studio-09.jpg"
+        }
+      ]
     },
     "content": {
       "title": "Content Creation",

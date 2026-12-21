@@ -187,14 +187,15 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   $$('strong', met).forEach(el => mio.observe(el));
 
   /* ---------- Contact details ---------- */
-  const wa = String(C.whatsapp || '').replace(/\D/g, '');
+  const was = [C.whatsapp, C.whatsapp2].filter(Boolean);
+  const waIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></svg>';
   const blank = t => `<span class="blank">${t}</span>`;
   const socials = [['Instagram', C.instagram], ['TikTok', C.tiktok], ['LinkedIn', C.linkedin]];
   $('#ci').innerHTML = `
     <div><b>Say hello</b>
       ${C.email ? `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` : blank('Email address to add')}
       ${[C.phone, C.phone2].filter(Boolean).map(ph => `<a href="tel:${esc(String(ph).replace(/[^\d+]/g, ''))}">${esc(ph)}</a>`).join('') || blank('Phone number to add')}
-      <a class="wa" href="${wa ? 'https://wa.me/' + wa : '#contact'}"${wa ? ' target="_blank" rel="noopener"' : ''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></svg>WhatsApp</a></div>
+      ${was.length ? was.map(n => `<a class="wa" href="https://wa.me/${String(n).replace(/\D/g, '')}" target="_blank" rel="noopener">${waIcon}WhatsApp ${was.length > 1 ? esc(n) : ''}</a>`).join('') : `<a class="wa" href="#contact">${waIcon}WhatsApp</a>`}</div>
     <div><b>Follow</b>${socials.map(([n, u]) => `<a href="${esc(url(u) || '#contact')}"${url(u) ? ' target="_blank" rel="noopener"' : ''}>${n}</a>`).join('')}</div>`;
 
   /* ---------- Contact form ---------- */

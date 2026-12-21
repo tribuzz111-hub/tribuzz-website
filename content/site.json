@@ -500,12 +500,14 @@
     {
       "name": "Marketing Strategy",
       "description": "Research, positioning and go-to-market plans that give every creative idea a business reason to exist.",
-      "color": "#0069FE"
+      "color": "#0069FE",
+      "image": "assets/uploads/services/spot-wash-company-profile.jpg"
     },
     {
       "name": "Branding & Visual Identity",
       "description": "Names, wordmarks, systems and guidelines built to stand out and scale across every touchpoint.",
-      "color": "#C5D82D"
+      "color": "#C5D82D",
+      "image": "assets/uploads/services/spot-wash-brand-guidelines.jpg"
     },
     {
       "name": "Content Creation",

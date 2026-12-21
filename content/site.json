@@ -455,6 +455,43 @@
             "assets/uploads/work/content/carousel-mak-quixotic-auto-07.jpg",
             "assets/uploads/work/content/carousel-mak-quixotic-auto-08.jpg"
           ]
+        },
+        {
+          "title": "4 Things Before Ordering Custom Marble",
+          "client": "Salem Stone",
+          "type": "carousel",
+          "images": [
+            "assets/uploads/work/content/carousel-salem-stone-custom-marble-01.jpg",
+            "assets/uploads/work/content/carousel-salem-stone-custom-marble-02.jpg",
+            "assets/uploads/work/content/carousel-salem-stone-custom-marble-03.jpg",
+            "assets/uploads/work/content/carousel-salem-stone-custom-marble-04.jpg",
+            "assets/uploads/work/content/carousel-salem-stone-custom-marble-05.jpg",
+            "assets/uploads/work/content/carousel-salem-stone-custom-marble-06.jpg",
+            "assets/uploads/work/content/carousel-salem-stone-custom-marble-07.jpg"
+          ]
+        },
+        {
+          "title": "Unlock Your 2027",
+          "client": "Muscle Map",
+          "type": "carousel",
+          "images": [
+            "assets/uploads/work/content/carousel-muscle-map-2027-offer-01.jpg",
+            "assets/uploads/work/content/carousel-muscle-map-2027-offer-02.jpg",
+            "assets/uploads/work/content/carousel-muscle-map-2027-offer-03.jpg",
+            "assets/uploads/work/content/carousel-muscle-map-2027-offer-04.jpg"
+          ]
+        },
+        {
+          "title": "ILO Studio Loading",
+          "client": "ilo",
+          "type": "carousel",
+          "images": [
+            "assets/uploads/work/content/carousel-ilo-studio-loading-01.jpg",
+            "assets/uploads/work/content/carousel-ilo-studio-loading-02.jpg",
+            "assets/uploads/work/content/carousel-ilo-studio-loading-03.jpg",
+            "assets/uploads/work/content/carousel-ilo-studio-loading-04.jpg",
+            "assets/uploads/work/content/carousel-ilo-studio-loading-05.jpg"
+          ]
         }
       ]
     }

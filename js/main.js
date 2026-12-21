@@ -149,17 +149,7 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   /* ---------- Services ---------- */
   const list = $('#svcList');
   list.innerHTML = SERVICES.map((s, i) =>
-    `<li><button data-i="${i}" aria-current="${i === 0}"><b>${pad(i)}</b><span class="x">${esc(s.name)}</span></button></li>`).join('');
-  const pick = i => {
-    const { name, description: desc } = SERVICES[i];
-    $$('button', list).forEach(b => b.setAttribute('aria-current', b.dataset.i == i));
-    $('#svcName').textContent = name; $('#svcDesc').textContent = desc;
-  };
-  $$('button', list).forEach(b => {
-    b.addEventListener('click', () => pick(+b.dataset.i));
-    if (FINE) b.addEventListener('pointerenter', () => pick(+b.dataset.i));
-  });
-  if (SERVICES.length) pick(0);
+    `<li><b>${pad(i)}</b><span class="x">${esc(s.name)}</span></li>`).join('');
 
   /* ---------- Why choose us ---------- */
   $('#whyGrid').innerHTML = WHY.map((w, i) =>

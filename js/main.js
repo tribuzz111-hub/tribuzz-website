@@ -24,7 +24,6 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   try { DATA = await (window.__site || fetch('content/site.json', { cache: 'no-cache' })).then(r => r.json()); } catch { console.warn('content/site.json could not be loaded'); }
   const C = DATA.contact || {};
   const WORK = DATA.work || {}, SERVICES = DATA.services || [], WHY = DATA.why || [];
-  const METRICS = DATA.metrics || [];
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -154,23 +153,6 @@ const FORM_SERVICES = ['Strategy', 'Branding', 'Content', 'Production', 'Social 
   /* ---------- Why choose us ---------- */
   $('#whyGrid').innerHTML = WHY.map((w, i) =>
     `<div class="why__item rv" style="transition-delay:${i * .08}s"><i aria-hidden="true"></i><b>${pad(i)}</b><h3 class="x">${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('');
-
-  /* ---------- Metrics ---------- */
-  const met = $('#metrics');
-  const has = m => m.value !== null && m.value !== '' && !isNaN(+m.value);
-  met.innerHTML = METRICS.map((m, i) =>
-    `<div><strong data-i="${i}" class="${has(m) ? '' : 'tbd'}">${has(m) ? '0' + esc(m.suffix) : '—'}</strong><span>${esc(m.label)}</span></div>`).join('');
-  const mio = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; mio.unobserve(e.target);
-    const m = METRICS[e.target.dataset.i]; if (!has(m)) return;
-    const t0 = performance.now(), D = RM ? 0 : 1600;
-    const tick = t => {
-      const p = D ? Math.min(1, (t - t0) / D) : 1, v = +m.value * (1 - (1 - p) ** 3);
-      e.target.textContent = v.toLocaleString('en-US', { minimumFractionDigits: +m.decimals || 0, maximumFractionDigits: +m.decimals || 0 }) + (m.suffix || ''); if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }), { threshold: .5 });
-  $$('strong', met).forEach(el => mio.observe(el));
 
   /* ---------- Contact details ---------- */
   const was = [C.whatsapp, C.whatsapp2].filter(Boolean);

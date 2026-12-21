@@ -126,16 +126,6 @@ content:
           - { name: title, label: Title, type: string, required: true }
           - { name: text, label: Text, type: text }
 
-      - name: metrics
-        label: Results / numbers
-        type: object
-        list: true
-        fields:
-          - { name: label, label: Label, type: string, required: true }
-          - { name: value, label: Number (leave empty to show a dash), type: number }
-          - { name: suffix, label: After the number (e.g. M, +, ×), type: string }
-          - { name: decimals, label: Decimal places, type: number }
-
       - name: clients
         label: Client logos
         type: object
